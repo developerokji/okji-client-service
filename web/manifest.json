@@ -1,6 +1,6 @@
 {
-    "name": "okjihomeservice",
-    "short_name": "okjihomeservice",
+    "name": "okji",
+    "short_name": "okji",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

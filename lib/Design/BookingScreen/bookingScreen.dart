@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:okjihomeservice/Constant/colors.dart';
-import 'package:okjihomeservice/Constant/constant.dart';
+import 'package:okji/Constant/colors.dart';
+import 'package:okji/Constant/constant.dart';
 
 class BookingScreen extends StatefulWidget {
   const BookingScreen({super.key});
@@ -78,7 +78,8 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   Widget bookingWidget(BuildContext context) {
-    return ListView.builder(
+    return
+      ListView.builder(
       itemCount: 12,
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
@@ -96,7 +97,8 @@ class _BookingScreenState extends State<BookingScreen> {
               //   ),
               // );
             },
-            child: Container(
+            child:
+            Container(
               decoration: BoxDecoration(
                 color: appWhiteContainer,
                 borderRadius: BorderRadius.circular(8),

@@ -1,0 +1,2619 @@
+  // Widget stateDropdown(BuildContext context) {
+  //   return Column(
+  //     children: [
+  //       Row(
+  //         children: [
+  //           Text(
+  //             'State',
+  //             style: GoogleFonts.plusJakartaSans(
+  //               color: blackText,
+  //               fontSize: 14 / Constant.getTextScale(context),
+  //               fontWeight: FontWeight.w600,
+  //             ),
+  //           ),
+  //           const SizedBox(width: 1),
+  //           Text(
+  //             '*',
+  //             style: GoogleFonts.plusJakartaSans(
+  //               color: appOrangeTextColor,
+  //               fontSize: 14 / Constant.getTextScale(context),
+  //               fontWeight: FontWeight.w600,
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //       const SizedBox(height: 5),
+  //       DropdownButtonFormField<String>(
+  //         items: stateList.map((String value) {
+  //           return DropdownMenuItem<String>(
+  //             value: value,
+  //             child: Text(
+  //               value,
+  //               style: GoogleFonts.plusJakartaSans(
+  //                 fontSize: 14 / Constant.getTextScale(context),
+  //                 fontWeight: FontWeight.w400,
+  //                 color: appBlackTextColor,
+  //               ),
+  //             ),
+  //           );
+  //         }).toList(),
+  //         onChanged: (_) {},
+  //
+  //         hint: Text(
+  //           'Select',
+  //           style: GoogleFonts.plusJakartaSans(
+  //             fontSize: 14 / Constant.getTextScale(context),
+  //             fontWeight: FontWeight.w400,
+  //             color: appBlackTextColor,
+  //           ),
+  //         ),
+  //
+  //         icon: const Icon(Icons.keyboard_arrow_down),
+  //
+  //         decoration: InputDecoration(
+  //           filled: true,
+  //           fillColor: appLightGreyContainer,
+  //
+  //           contentPadding: const EdgeInsets.symmetric(
+  //             horizontal: 12,
+  //             vertical: 14,
+  //           ),
+  //
+  //           border: OutlineInputBorder(
+  //             borderRadius: BorderRadius.circular(10),
+  //             borderSide: BorderSide(color: appGreyBorderColor),
+  //           ),
+  //           enabledBorder: OutlineInputBorder(
+  //             borderRadius: BorderRadius.circular(10),
+  //             borderSide: BorderSide(color: appGreyBorderColor),
+  //           ),
+  //           focusedBorder: OutlineInputBorder(
+  //             borderRadius: BorderRadius.circular(10),
+  //             borderSide: BorderSide(color: appGreyBorderColor),
+  //           ),
+  //           errorBorder: OutlineInputBorder(
+  //             borderRadius: BorderRadius.circular(10),
+  //             borderSide: BorderSide(color: appGreyBorderColor),
+  //           ),
+  //           focusedErrorBorder: OutlineInputBorder(
+  //             borderRadius: BorderRadius.circular(10),
+  //             borderSide: BorderSide(color: appGreyBorderColor),
+  //           ),
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
+  //
+  // Widget cityPinCode(BuildContext context) {
+  //   return Row(
+  //     children: [
+  //       Expanded(
+  //         child: Column(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           children: [
+  //             RichText(
+  //               text: TextSpan(
+  //                 text: 'City',
+  //                 style: GoogleFonts.plusJakartaSans(
+  //                   color: appBlackTextColor,
+  //                   fontWeight: FontWeight.w600,
+  //                 ),
+  //                 children: const [
+  //                   TextSpan(
+  //                     text: ' *',
+  //                     style: TextStyle(color: Colors.red),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //             const SizedBox(height: 8),
+  //             DropdownButtonFormField<String>(
+  //               value: selectedCity,
+  //               items: cityList.map((city) {
+  //                 return DropdownMenuItem<String>(
+  //                   value: city,
+  //                   child: Text(
+  //                     city,
+  //                     style: GoogleFonts.plusJakartaSans(
+  //                       fontSize: 14 / Constant.getTextScale(context),
+  //                       fontWeight: FontWeight.w500,
+  //                       color: appBlackTextColor,
+  //                     ),
+  //                   ),
+  //                 );
+  //               }).toList(),
+  //               onChanged: (value) {
+  //                 setState(() {
+  //                   selectedCity = value;
+  //                 });
+  //               },
+  //               hint: Text(
+  //                 'Select',
+  //                 style: GoogleFonts.plusJakartaSans(
+  //                   fontSize: 14 / Constant.getTextScale(context),
+  //                   fontWeight: FontWeight.w400,
+  //                   color: appBlackTextColor,
+  //                 ),
+  //               ),
+  //               icon: const Icon(Icons.keyboard_arrow_down),
+  //               decoration: InputDecoration(
+  //                 filled: true,
+  //                 fillColor: appLightGreyContainer,
+  //                 contentPadding: const EdgeInsets.symmetric(
+  //                   horizontal: 12,
+  //                   vertical: 14,
+  //                 ),
+  //                 border: OutlineInputBorder(
+  //                   borderRadius: BorderRadius.circular(10),
+  //                   borderSide: BorderSide(color: appGreyBorderColor),
+  //                 ),
+  //                 enabledBorder: OutlineInputBorder(
+  //                   borderRadius: BorderRadius.circular(10),
+  //                   borderSide: BorderSide(color: appGreyBorderColor),
+  //                 ),
+  //                 focusedBorder: OutlineInputBorder(
+  //                   borderRadius: BorderRadius.circular(10),
+  //                   borderSide: BorderSide(color: appGreyBorderColor),
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       const SizedBox(width: 12),
+  //
+  //       Expanded(
+  //         child: Column(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           children: [
+  //             RichText(
+  //               text: TextSpan(
+  //                 text: 'Pin code',
+  //                 style: GoogleFonts.plusJakartaSans(
+  //                   color: appBlackTextColor,
+  //                   fontWeight: FontWeight.w600,
+  //                 ),
+  //                 children: const [
+  //                   TextSpan(
+  //                     text: ' *',
+  //                     style: TextStyle(color: Colors.red),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //             const SizedBox(height: 8),
+  //             TextField(
+  //               keyboardType: TextInputType.number,
+  //               maxLength: 6,
+  //               decoration: InputDecoration(
+  //                 hintText: 'Enter',
+  //                 counterText: '',
+  //                 hintStyle: GoogleFonts.plusJakartaSans(
+  //                   fontSize: 14 / Constant.getTextScale(context),
+  //                   fontWeight: FontWeight.w400,
+  //                   color: appBlackTextColor,
+  //                 ),
+  //                 filled: true,
+  //                 fillColor: appLightGreyContainer,
+  //                 contentPadding: const EdgeInsets.symmetric(
+  //                   horizontal: 12,
+  //                   vertical: 14,
+  //                 ),
+  //                 border: OutlineInputBorder(
+  //                   borderRadius: BorderRadius.circular(10),
+  //                   borderSide: BorderSide(color: appGreyBorderColor),
+  //                 ),
+  //                 enabledBorder: OutlineInputBorder(
+  //                   borderRadius: BorderRadius.circular(10),
+  //                   borderSide: BorderSide(color: appGreyBorderColor),
+  //                 ),
+  //                 focusedBorder: OutlineInputBorder(
+  //                   borderRadius: BorderRadius.circular(10),
+  //                   borderSide: BorderSide(color: appGreyBorderColor),
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
+
+
+  // ScaffoldMessenger.of(context).showSnackBar(
+              //   SnackBar(content: Text("Failed to send OTP. Please try again.")),
+              // );
+
+
+                // Widget cartList(BuildContext context) {
+                //   return Expanded(
+                //     child: cartItemsModel.isEmpty
+                //         ? Center(
+                //             child: Text(
+                //               "Empty Cart",
+                //               style: GoogleFonts.poppins(
+                //                 fontSize: 18,
+                //                 fontWeight: FontWeight.w600,
+                //                 color: Colors.black,
+                //               ),
+                //             ),
+                //           )
+                //         : ListView.builder(
+                //             itemCount: cartItemsModel.length,
+                //             padding: const EdgeInsets.symmetric(horizontal: 0),
+                //             itemBuilder: (context, index) {
+                //               final cartItems = cartItemsModel[index];
+                //               return Padding(
+                //                 padding: const EdgeInsets.only(bottom: 12),
+                //                 child: Container(
+                //                   padding: const EdgeInsets.all(12),
+                //                   decoration: BoxDecoration(
+                //                     color: const Color(0xffF5F5F5),
+                //                     borderRadius: BorderRadius.circular(16),
+                //                   ),
+                //                   child: Row(
+                //                     crossAxisAlignment: CrossAxisAlignment.start,
+                //                     children: [
+                //                       Container(
+                //                         height: 60,
+                //                         width: 60,
+                //                         decoration: BoxDecoration(
+                //                           color: Colors.white,
+                //                           borderRadius: BorderRadius.circular(12),
+                //                         ),
+                //                         child: Image.network(
+                //                           cartItems.service.image,
+                //                           fit: BoxFit.cover,
+                //                         ),
+                //                       ),
+                //
+                //                       const SizedBox(width: 12),
+                //
+                //                       Expanded(
+                //                         child: Column(
+                //                           crossAxisAlignment: CrossAxisAlignment.start,
+                //                           children: [
+                //                             Text(
+                //                               cartItems.service.name.isNotEmpty
+                //                                   ? cartItems.service.name
+                //                                   : "",
+                //                               maxLines: 2,
+                //                               overflow: TextOverflow.ellipsis,
+                //                               style: GoogleFonts.poppins(
+                //                                 fontWeight: FontWeight.w600,
+                //                                 fontSize: 14 / Constant.getTextScale(context),
+                //                                 color: appBlackContainer,
+                //                               ),
+                //                             ),
+                //                             const SizedBox(height: 6),
+                //                             Text(
+                //                               cartItems.service.salePrice > 0
+                //                                   ? "₹ ${cartItems.service.salePrice}"
+                //                                   : "",
+                //                               style: GoogleFonts.poppins(
+                //                                 fontWeight: FontWeight.w600,
+                //                                 fontSize: 14 / Constant.getTextScale(context),
+                //                                 color: appBlackContainer,
+                //                               ),
+                //                             ),
+                //                           ],
+                //                         ),
+                //                       ),
+                //
+                //                       Column(
+                //                         crossAxisAlignment: CrossAxisAlignment.end,
+                //                         children: [
+                //                           InkWell(
+                //                             onTap: () {
+                //                               cartBloc.add(
+                //                                 CartDeleteServiceEvent(cartItems.id),
+                //                               );
+                //                             },
+                //                             child: const Icon(
+                //                               Icons.delete_outline,
+                //                               color: Colors.red,
+                //                               size: 20,
+                //                             ),
+                //                           ),
+                //
+                //                           const SizedBox(height: 12),
+                //
+                //                           Container(
+                //                             decoration: BoxDecoration(
+                //                               border: Border.all(color: Colors.grey.shade300),
+                //                               borderRadius: BorderRadius.circular(20),
+                //                             ),
+                //                             child: Row(
+                //                               mainAxisSize: MainAxisSize.min,
+                //                               children: [
+                //                                 InkWell(
+                //                                   onTap: () {
+                //                                     if (cartItems.qty == 1) {
+                //                                       cartBloc.add(
+                //                                         CartDeleteServiceEvent(cartItems.id),
+                //                                       );
+                //                                     } else {
+                //                                       int updatedQty = cartItems.qty - 1;
+                //
+                //                                       cartBloc.add(
+                //                                         CartUpdateEvent(
+                //                                           cartItems.id,
+                //                                           updatedQty,
+                //                                         ),
+                //                                       );
+                //                                     }
+                //                                   },
+                //                                   child: const Padding(
+                //                                     padding: EdgeInsets.all(6),
+                //                                     child: Icon(Icons.remove, size: 18),
+                //                                   ),
+                //                                 ),
+                //
+                //                                 Padding(
+                //                                   padding: const EdgeInsets.symmetric(
+                //                                     horizontal: 8,
+                //                                   ),
+                //                                   child: Text(
+                //                                     cartItems.qty.toString(),
+                //                                     style: GoogleFonts.poppins(
+                //                                       fontWeight: FontWeight.w600,
+                //                                       fontSize:
+                //                                           14 / Constant.getTextScale(context),
+                //                                       color: appBlackContainer,
+                //                                     ),
+                //                                   ),
+                //                                 ),
+                //
+                //                                 InkWell(
+                //                                   onTap: () {
+                //                                     int updatedQty = cartItems.qty + 1;
+                //
+                //                                     cartBloc.add(
+                //                                       CartUpdateEvent(
+                //                                         cartItems.id,
+                //                                         updatedQty,
+                //                                       ),
+                //                                     );
+                //                                   },
+                //                                   child: const Padding(
+                //                                     padding: EdgeInsets.all(6),
+                //                                     child: Icon(Icons.add, size: 18),
+                //                                   ),
+                //                                 ),
+                //                               ],
+                //                             ),
+                //                           ),
+                //                         ],
+                //                       ),
+                //                     ],
+                //                   ),
+                //                 ),
+                //               );
+                //             },
+                //           ),
+                //   );
+                // }
+
+
+                search page
+                // import 'package:flutter/material.dart';
+                // import 'package:flutter_bloc/flutter_bloc.dart';
+                // import 'package:okji/Screens/SearchPage/searchBloc.dart';
+                //
+                // class SearchPage extends StatefulWidget {
+                //   const SearchPage({super.key});
+                //
+                //   @override
+                //   State<SearchPage> createState() => _SearchPageState();
+                // }
+                //
+                // class _SearchPageState extends State<SearchPage> {
+                //   final TextEditingController searchController = TextEditingController();
+                //
+                //   List<String> searchList = [
+                //     'Tshirts Men',
+                //     'Tshirts For Men For Winter',
+                //     'Tshirts For Co.men',
+                //     'Tshirts Men Summer',
+                //     'Tshirts Men Polo',
+                //     'Tshirts For Women',
+                //   ];
+                //
+                //   List<String> filteredList = [];
+                //
+                //   @override
+                //   void initState() {
+                //     super.initState();
+                //     filteredList = searchList;
+                //   }
+                //
+                //   void onSearch(String value) {
+                //     setState(() {
+                //       filteredList = searchList
+                //           .where((item) => item.toLowerCase().contains(value.toLowerCase()))
+                //           .toList();
+                //     });
+                //
+                //     // API CALL
+                //     // Example:
+                //     // searchApi(value);
+                //
+                //     // GET /services/search?q=$value
+                //   }
+                //
+                //   Widget buildHighlightedText(String text, String query) {
+                //     if (query.isEmpty) {
+                //       return Text(
+                //         text,
+                //         style: const TextStyle(fontSize: 15, color: Colors.black),
+                //       );
+                //     }
+                //
+                //     final lowerText = text.toLowerCase();
+                //     final lowerQuery = query.toLowerCase();
+                //
+                //     final startIndex = lowerText.indexOf(lowerQuery);
+                //
+                //     if (startIndex == -1) {
+                //       return Text(text);
+                //     }
+                //
+                //     final endIndex = startIndex + query.length;
+                //
+                //     return RichText(
+                //       text: TextSpan(
+                //         children: [
+                //           TextSpan(
+                //             text: text.substring(0, startIndex),
+                //             style: const TextStyle(color: Colors.grey, fontSize: 15),
+                //           ),
+                //           TextSpan(
+                //             text: text.substring(startIndex, endIndex),
+                //             style: const TextStyle(
+                //               color: Colors.black,
+                //               fontWeight: FontWeight.bold,
+                //               fontSize: 15,
+                //             ),
+                //           ),
+                //           TextSpan(
+                //             text: text.substring(endIndex),
+                //             style: const TextStyle(color: Colors.grey, fontSize: 15),
+                //           ),
+                //         ],
+                //       ),
+                //     );
+                //   }
+                //
+                //   SearchBloc searchBloc = SearchBloc();
+                //
+                //   @override
+                //   Widget build(BuildContext context) {
+                //     return BlocListener(
+                //       listener: (context, state) => searchBloc,
+                //       child: BlocListener<SearchBloc, SearchState>(
+                //         listener: (context, state) {},
+                //         child: BlocBuilder<SearchBloc, SearchState>(
+                //           builder: (context, state) {
+                //             return Scaffold(
+                //               backgroundColor: Colors.white,
+                //               body: SafeArea(
+                //                 child: Column(
+                //                   children: [
+                //                     // SEARCH BAR
+                //                     Padding(
+                //                       padding: const EdgeInsets.symmetric(
+                //                         horizontal: 12,
+                //                         vertical: 10,
+                //                       ),
+                //                       child: Row(
+                //                         children: [
+                //                           IconButton(
+                //                             onPressed: () {
+                //                               Navigator.pop(context);
+                //                             },
+                //                             icon: const Icon(Icons.arrow_back),
+                //                           ),
+                //
+                //                           Expanded(
+                //                             child: TextField(
+                //                               controller: searchController,
+                //                               autofocus: true,
+                //                               onChanged: onSearch,
+                //                               decoration: InputDecoration(
+                //                                 hintText: 'Search services',
+                //                                 suffixIcon: IconButton(
+                //                                   onPressed: () {
+                //                                     searchController.clear();
+                //                                     onSearch('');
+                //                                   },
+                //                                   icon: const Icon(Icons.close),
+                //                                 ),
+                //                                 filled: true,
+                //                                 fillColor: Colors.grey.shade100,
+                //                                 contentPadding: const EdgeInsets.symmetric(
+                //                                   horizontal: 20,
+                //                                   vertical: 14,
+                //                                 ),
+                //                                 border: OutlineInputBorder(
+                //                                   borderRadius: BorderRadius.circular(14),
+                //                                   borderSide: BorderSide.none,
+                //                                 ),
+                //                               ),
+                //                             ),
+                //                           ),
+                //                         ],
+                //                       ),
+                //                     ),
+                //
+                //                     // SEARCH LIST
+                //                     Expanded(
+                //                       child: ListView.builder(
+                //                         itemCount: filteredList.length,
+                //                         itemBuilder: (context, index) {
+                //                           final item = filteredList[index];
+                //
+                //                           return ListTile(
+                //                             leading: const Icon(
+                //                               Icons.search,
+                //                               color: Colors.grey,
+                //                             ),
+                //
+                //                             title: buildHighlightedText(
+                //                               item,
+                //                               searchController.text,
+                //                             ),
+                //
+                //                             trailing: const Icon(
+                //                               Icons.north_west,
+                //                               color: Colors.grey,
+                //                               size: 18,
+                //                             ),
+                //
+                //                             onTap: () {
+                //                               searchController.text = item;
+                //
+                //                               // NAVIGATE OR API CALL
+                //                             },
+                //                           );
+                //                         },
+                //                       ),
+                //                     ),
+                //                   ],
+                //                 ),
+                //               ),
+                //             );
+                //           },
+                //         ),
+                //       ),
+                //     );
+                //   }
+                // }
+
+
+
+Future<dynamic> updateAddress(
+    double latitude,
+    double longitude,
+    String state,
+    String city,
+    String address,
+    String pincode,
+  ) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String accessToken = prefs.getString('token').toString();
+
+    var request = {
+      "latitude": latitude.toString(),
+      "longitude": longitude.toString(),
+      "state": state,
+      "city": city,
+      "address": address,
+      "pincode": pincode,
+    };
+
+    var response = await client.post(
+      Uri.parse('${AppConstants.appApiLink}/users/addresses'),
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $accessToken",
+      },
+      body: jsonEncode(request),
+    );
+    var userResponse = jsonDecode(response.body);
+    return userResponse;
+  }
+
+
+otpError = '';
+                String deviceId = await getDeviceId();
+                otpBloc.add(
+                  OtpSubmitEvent(
+                    widget.number,
+                    otpController.text,
+                    role,
+                    deviceId,
+                  ),
+                );
+
+
+
+                Main code
+
+
+
+
+                import 'dart:io';
+                import 'dart:ui' as BorderType;
+
+                import 'package:customerokji/Constant/colors.dart';
+                import 'package:customerokji/Constant/constants.dart';
+                import 'package:customerokji/Design/BottomNavigationBarPage/bottomNavigationBarPage.dart';
+                import 'package:dotted_border/dotted_border.dart';
+                import 'package:flutter/material.dart';
+                import 'package:flutter/services.dart';
+                import 'package:google_fonts/google_fonts.dart';
+                import 'package:image_picker/image_picker.dart';
+
+                class ProfileSetup extends StatefulWidget {
+                  const ProfileSetup({super.key});
+
+                  @override
+                  State<ProfileSetup> createState() => _ProfileSetupState();
+                }
+
+                class _ProfileSetupState extends State<ProfileSetup> {
+                  int currentStep = 1;
+
+                  File? uploadedPassbookImage;
+
+                  String? selectedState;
+                  final List<String> stateList = [
+                    'Gujarat',
+                    'Maharashtra',
+                    'Rajasthan',
+                    'Delhi',
+                    'Karnataka',
+                  ];
+
+                  String? selectedService;
+                  final List<String> serviceList = [
+                    'Plumbing',
+                    'Electrical',
+                    'Carpentry',
+                    'Cleaning',
+                    'Painting',
+                  ];
+
+                  String? selectedLocality;
+                  final List<String> localityList = ['Oshiwara', 'Andheri', 'jogeshwari'];
+
+                  String? selectedCity;
+                  final List<String> cityList = ['Mumbai', 'Pune', 'Ahmedabad', 'Surat'];
+
+                  File? profileImage;
+
+                  TextEditingController firstNameController = TextEditingController();
+                  TextEditingController mobileNumberController = TextEditingController();
+                  TextEditingController emailController = TextEditingController();
+                  TextEditingController businessNameController = TextEditingController();
+                  TextEditingController pinCodeController = TextEditingController();
+                  TextEditingController gstController = TextEditingController();
+
+                  @override
+                  Widget build(BuildContext context) {
+                    return Scaffold(
+                      backgroundColor: whiteText,
+                      appBar: AppBar(
+                        backgroundColor: whiteText,
+                        surfaceTintColor: whiteText,
+                        leading: IconButton(
+                          onPressed: () {
+                            if (currentStep == 1) {
+                              Navigator.pop(context);
+                            } else {
+                              setState(() {
+                                currentStep--;
+                              });
+                            }
+                          },
+                          icon: const Icon(Icons.arrow_back),
+                        ),
+                        title: Text(
+                          currentStep == 1 ? "Registration" : "Profile Setup",
+                          style: TextStyle(
+                            fontFamily: "BasisGrotesqueArabicProRegular",
+                            fontSize: 18 / Constant.getTextScale(context),
+                            fontWeight: FontWeight.w600,
+                            color: blackText,
+                          ),
+                        ),
+                        centerTitle: true,
+                      ),
+
+                      body: Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            stepHeader(context), // ✅ FIXED (not scrolling)
+
+                            const SizedBox(height: 16),
+
+                            Expanded(
+                              child: SingleChildScrollView(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [form(context), const SizedBox(height: 40)],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      bottomNavigationBar: SafeArea(
+                        child: Container(
+                          color: whiteText,
+                          padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+                          child: SizedBox(
+                            height: 50,
+                            width: double.infinity,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFF001A2C),
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                              ),
+                              onPressed: () {
+                                if (currentStep < 3) {
+                                  setState(() {
+                                    currentStep++;
+                                  });
+                                } else {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          BottomNavigationBarPage(selectedIndex: 0),
+                                    ),
+                                  );
+                                }
+                              },
+                              child: Text(
+                                currentStep == 3 ? "Submit Profile" : "Next",
+                                style: GoogleFonts.googleSans(
+                                  fontSize: 16 / Constant.getTextScale(context),
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }
+
+                  Widget form(BuildContext context) {
+                    if (currentStep == 1) return stepOne(context);
+                    if (currentStep == 2) return stepTwo(context);
+                    return stepThree(context);
+                  }
+
+                  Widget stepHeader(BuildContext context) {
+                    double progress = currentStep / 3;
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              "Step $currentStep of 3",
+                              style: TextStyle(
+                                fontSize: 14 / Constant.getTextScale(context),
+                                color: blackText,
+                              ),
+                            ),
+                            const Spacer(),
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.red.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(22),
+                              ),
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              child: Text(
+                                currentStep == 1
+                                    ? "Personal Info"
+                                    : currentStep == 2
+                                    ? "Bank Details"
+                                    : "Document Upload",
+                                style: TextStyle(
+                                  fontSize: 12 / Constant.getTextScale(context),
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.red,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Stack(
+                          children: [
+                            Container(
+                              height: 6,
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: lightGreyBorderColor,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            Container(
+                              height: 6,
+                              width: MediaQuery.of(context).size.width * progress,
+                              decoration: BoxDecoration(
+                                color: Colors.red,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget stepOne(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 12),
+                        profileImageSection(),
+                        const SizedBox(height: 16.0),
+                        firstName(context),
+                        const SizedBox(height: 12),
+                        mobileNumber(context),
+                        const SizedBox(height: 12),
+                        emailAddress(context),
+                        const SizedBox(height: 12),
+                        stateDropdown(context),
+                        const SizedBox(height: 12),
+                        localityDropdown(context),
+                        const SizedBox(height: 12),
+                        cityPinCode(context),
+                        const SizedBox(height: 12),
+                        serviceDropdown(context),
+                      ],
+                    );
+                  }
+
+                  Widget stepTwo(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 12),
+                        beneficiaryName(context),
+                        const SizedBox(height: 12),
+                        accountNumber(context),
+                        const SizedBox(height: 12),
+                        confirmAccountNumber(context),
+                        const SizedBox(height: 12),
+                        ifscNumber(context),
+                        const SizedBox(height: 12),
+                        bankName(context),
+                        const SizedBox(height: 12),
+                        branchName(context),
+                        const SizedBox(height: 12),
+                        passbookUpload(context),
+                        const SizedBox(height: 12),
+                      ],
+                    );
+                  }
+
+                  Widget stepThree(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        aadharNumber(context),
+                        const SizedBox(height: 12),
+                        panNumber(context),
+                        const SizedBox(height: 12),
+                        aadharFrontUpload(context),
+                        const SizedBox(height: 12),
+                        aadharBackUpload(context),
+                        const SizedBox(height: 12),
+                        panUpload(context),
+                        const SizedBox(height: 12),
+                      ],
+                    );
+                  }
+
+                  // Step One Widgets
+                  Widget profileImageSection() {
+                    return Center(
+                      child: Column(
+                        children: [
+                          Image.asset('Images/uploadPhoto.png', scale: 4),
+                          SizedBox(height: 4),
+                          Text(
+                            'Upload Photo',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 13 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w500,
+                              color: blackText,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+
+                  Widget firstName(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'First Name',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+                          ],
+                          textCapitalization: TextCapitalization.sentences,
+                          // controller: firstNameController,
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintText: 'Enter first name',
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget mobileNumber(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Mobile Number',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          // controller: mobileNumberController,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(10),
+                          ],
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintText: 'Enter mobile number',
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget emailAddress(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Email ID',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          // controller: addressOneController,
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintText: 'Email Address',
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget businessName(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Business Name',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            hintText: 'Email Address',
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget stateDropdown(BuildContext context) {
+                    return Column(
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'State',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        DropdownButtonFormField<String>(
+                          items: stateList.map((String value) {
+                            return DropdownMenuItem<String>(
+                              value: value,
+                              child: Text(
+                                value,
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 14 / Constant.getTextScale(context),
+                                  fontWeight: FontWeight.w400,
+                                  color: appBlackTextColor,
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (_) {},
+
+                          hint: Text(
+                            'Select',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                              color: appBlackTextColor,
+                            ),
+                          ),
+
+                          icon: const Icon(Icons.keyboard_arrow_down),
+
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 14,
+                            ),
+
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            focusedErrorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget localityDropdown(BuildContext context) {
+                    return Column(
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Locality',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        DropdownButtonFormField<String>(
+                          items: localityList.map((String value) {
+                            return DropdownMenuItem<String>(
+                              value: value,
+                              child: Text(
+                                value,
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 14 / Constant.getTextScale(context),
+                                  fontWeight: FontWeight.w400,
+                                  color: appBlackTextColor,
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (_) {},
+
+                          hint: Text(
+                            'Select',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                              color: appBlackTextColor,
+                            ),
+                          ),
+
+                          icon: const Icon(Icons.keyboard_arrow_down),
+
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 14,
+                            ),
+
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            focusedErrorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget cityPinCode(BuildContext context) {
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              RichText(
+                                text: TextSpan(
+                                  text: 'City',
+                                  style: GoogleFonts.plusJakartaSans(
+                                    color: appBlackTextColor,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  children: const [
+                                    TextSpan(
+                                      text: ' *',
+                                      style: TextStyle(color: Colors.red),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              DropdownButtonFormField<String>(
+                                value: selectedCity,
+                                items: cityList.map((city) {
+                                  return DropdownMenuItem<String>(
+                                    value: city,
+                                    child: Text(
+                                      city,
+                                      style: GoogleFonts.plusJakartaSans(
+                                        fontSize: 14 / Constant.getTextScale(context),
+                                        fontWeight: FontWeight.w500,
+                                        color: appBlackTextColor,
+                                      ),
+                                    ),
+                                  );
+                                }).toList(),
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedCity = value;
+                                  });
+                                },
+                                hint: Text(
+                                  'Select',
+                                  style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 14 / Constant.getTextScale(context),
+                                    fontWeight: FontWeight.w400,
+                                    color: appBlackTextColor,
+                                  ),
+                                ),
+                                icon: const Icon(Icons.keyboard_arrow_down),
+                                decoration: InputDecoration(
+                                  filled: true,
+                                  fillColor: appLightGreyContainer,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 14,
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: appGreyBorderColor),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: appGreyBorderColor),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: appGreyBorderColor),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(width: 12),
+
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              RichText(
+                                text: TextSpan(
+                                  text: 'Pin code',
+                                  style: GoogleFonts.plusJakartaSans(
+                                    color: appBlackTextColor,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  children: const [
+                                    TextSpan(
+                                      text: ' *',
+                                      style: TextStyle(color: Colors.red),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              TextField(
+                                keyboardType: TextInputType.number,
+                                maxLength: 6,
+                                decoration: InputDecoration(
+                                  hintText: 'Enter',
+                                  counterText: '',
+                                  hintStyle: GoogleFonts.plusJakartaSans(
+                                    fontSize: 14 / Constant.getTextScale(context),
+                                    fontWeight: FontWeight.w400,
+                                    color: appBlackTextColor,
+                                  ),
+                                  filled: true,
+                                  fillColor: appLightGreyContainer,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 14,
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: appGreyBorderColor),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: appGreyBorderColor),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: appGreyBorderColor),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget serviceDropdown(BuildContext context) {
+                    return Column(
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Service',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        DropdownButtonFormField<String>(
+                          items: serviceList.map((String value) {
+                            return DropdownMenuItem<String>(
+                              value: value,
+                              child: Text(
+                                value,
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 14 / Constant.getTextScale(context),
+                                  fontWeight: FontWeight.w400,
+                                  color: appBlackTextColor,
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (_) {},
+
+                          hint: Text(
+                            'Select',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                              color: appBlackTextColor,
+                            ),
+                          ),
+
+                          icon: const Icon(Icons.keyboard_arrow_down),
+
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 14,
+                            ),
+
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                            focusedErrorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  // Step Two Widgets
+                  Widget beneficiaryName(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Beneficiary Name',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+                          ],
+                          textCapitalization: TextCapitalization.sentences,
+                          // controller: firstNameController,
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintText: 'Enter beneficiary name',
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget accountNumber(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Account Number',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+                          ],
+                          textCapitalization: TextCapitalization.sentences,
+                          // controller: firstNameController,
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintText: 'Enter account number',
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget confirmAccountNumber(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Confirm account Number',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+                          ],
+                          textCapitalization: TextCapitalization.sentences,
+                          // controller: firstNameController,
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintText: 'Conform account number',
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget ifscNumber(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'IFSC Code',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+                          ],
+                          textCapitalization: TextCapitalization.sentences,
+                          // controller: firstNameController,
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintText: 'Enter IFSC code',
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget bankName(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Bank Name',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+                          ],
+                          textCapitalization: TextCapitalization.sentences,
+                          // controller: firstNameController,
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintText: 'Enter bank name',
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget branchName(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Branch Name',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+                          ],
+                          textCapitalization: TextCapitalization.sentences,
+                          // controller: firstNameController,
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintText: 'Enter branch name',
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget passbookUpload(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Passbook Upload',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        DottedBorder(
+                          radius: const Radius.circular(10),
+                          dashPattern: const [4, 3],
+                          color: const Color(0xFFBFC3D3),
+                          strokeWidth: 1,
+                          child: Container(
+                            color: appLightGreyContainer,
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    uploadedPassbookImage != null
+                                        ? uploadedPassbookImage!.path
+                                              .split('/')
+                                              .last // <-- file name
+                                        : "No file selected",
+                                    style: GoogleFonts.dmSans(
+                                      color: blackText,
+                                      fontSize: 14 / Constant.getTextScale(context),
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+
+                                const SizedBox(width: 10),
+
+                                GestureDetector(
+                                  onTap: () {
+                                    bottomSheetForPassbook();
+                                  },
+                                  child: Container(
+                                    height: 32,
+                                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      color: Colors.transparent,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Image.asset(
+                                      'Images/download.png',
+                                      height: 20,
+                                      width: 20,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  // Bottom for passbook upload.
+                  Future<dynamic> bottomSheetForPassbook() {
+                    return showModalBottomSheet(
+                      backgroundColor: appWhiteContainer,
+                      context: context,
+                      builder: (context) {
+                        return SafeArea(
+                          child: SizedBox(
+                            height: MediaQuery.of(context).size.height / 7,
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  // SizedBox(height: 10),
+                                  Text(
+                                    "Select Upload Option.",
+                                    style: GoogleFonts.plusJakartaSans(
+                                      color: Colors.black,
+                                      fontSize: 16 / Constant.getTextScale(context),
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            getPassbookFromCamera();
+                                            Navigator.pop(context);
+                                          },
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              border: Border.all(color: appPrimaryButtonColor),
+                                              color: appWhiteContainer,
+                                              borderRadius: BorderRadius.circular(8),
+                                            ),
+                                            child: Padding(
+                                              padding: const EdgeInsets.fromLTRB(
+                                                10,
+                                                12,
+                                                10,
+                                                12,
+                                              ),
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                children: [
+                                                  Text(
+                                                    "Camera",
+                                                    textAlign: TextAlign.center,
+                                                    style: GoogleFonts.plusJakartaSans(
+                                                      color: appPrimaryButtonColor,
+                                                      fontSize:
+                                                          16 / Constant.getTextScale(context),
+                                                      fontWeight: FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 15),
+                                      Expanded(
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            getPassbookFromGallery();
+                                            Navigator.pop(context);
+                                          },
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              border: Border.all(color: appPrimaryButtonColor),
+                                              color: appWhiteContainer,
+                                              borderRadius: BorderRadius.circular(8),
+                                            ),
+                                            child: Padding(
+                                              padding: const EdgeInsets.fromLTRB(
+                                                10,
+                                                12,
+                                                10,
+                                                12,
+                                              ),
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                children: [
+                                                  Text(
+                                                    "Gallery",
+                                                    textAlign: TextAlign.center,
+                                                    style: GoogleFonts.plusJakartaSans(
+                                                      color: appPrimaryButtonColor,
+                                                      fontSize:
+                                                          16 / Constant.getTextScale(context),
+                                                      fontWeight: FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  }
+
+                  // For passbook.
+                  Future getPassbookFromCamera() async {
+                    try {
+                      final image = await ImagePicker().pickImage(
+                        source: ImageSource.camera,
+                        imageQuality: 50,
+                      );
+
+                      if (image == null) return;
+
+                      final imageTemp = File(image.path);
+
+                      setState(() => uploadedPassbookImage = imageTemp);
+                    } on PlatformException catch (e) {
+                      print('Failed to pick image: $e');
+                    }
+                  }
+
+                  Future getPassbookFromGallery() async {
+                    try {
+                      final image = await ImagePicker().pickImage(
+                        source: ImageSource.gallery,
+                        imageQuality: 50,
+                      );
+
+                      if (image == null) return;
+
+                      final imageTemp = File(image.path);
+
+                      setState(() => uploadedPassbookImage = imageTemp);
+                    } on PlatformException catch (e) {
+                      print('Failed to pick image: $e');
+                    }
+                  }
+
+                  // Step Three Widgets
+                  Widget aadharNumber(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Aadhar Number',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+                          ],
+                          textCapitalization: TextCapitalization.sentences,
+                          // controller: firstNameController,
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintText: 'Enter aadhar number',
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget panNumber(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Pan Number',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        TextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+                          ],
+                          textCapitalization: TextCapitalization.sentences,
+                          // controller: firstNameController,
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: appLightGreyContainer,
+                            hintText: 'Enter Pan number',
+                            hintStyle: GoogleFonts.plusJakartaSans(
+                              color: appNeutralGrey400TextColor,
+                              fontSize: 14 / Constant.getTextScale(context),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: appGreyBorderColor, width: 1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget aadharFrontUpload(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Aadhar Front Upload',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        DottedBorder(
+                          radius: const Radius.circular(10),
+                          dashPattern: const [4, 3],
+                          color: const Color(0xFFBFC3D3),
+                          strokeWidth: 1,
+                          child: Container(
+                            color: appLightGreyContainer,
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    uploadedPassbookImage != null
+                                        ? uploadedPassbookImage!.path
+                                              .split('/')
+                                              .last // <-- file name
+                                        : "No file selected",
+                                    style: GoogleFonts.dmSans(
+                                      color: blackText,
+                                      fontSize: 14 / Constant.getTextScale(context),
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+
+                                const SizedBox(width: 10),
+
+                                GestureDetector(
+                                  onTap: () {
+                                    bottomSheetForPassbook();
+                                  },
+                                  child: Container(
+                                    height: 32,
+                                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      color: Colors.transparent,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Image.asset(
+                                      'Images/download.png',
+                                      height: 20,
+                                      width: 20,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget aadharBackUpload(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Adadhar Back Upload',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        DottedBorder(
+                          radius: const Radius.circular(10),
+                          dashPattern: const [4, 3],
+                          color: const Color(0xFFBFC3D3),
+                          strokeWidth: 1,
+                          child: Container(
+                            color: appLightGreyContainer,
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    uploadedPassbookImage != null
+                                        ? uploadedPassbookImage!.path
+                                              .split('/')
+                                              .last // <-- file name
+                                        : "No file selected",
+                                    style: GoogleFonts.dmSans(
+                                      color: blackText,
+                                      fontSize: 14 / Constant.getTextScale(context),
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+
+                                const SizedBox(width: 10),
+
+                                GestureDetector(
+                                  onTap: () {
+                                    bottomSheetForPassbook();
+                                  },
+                                  child: Container(
+                                    height: 32,
+                                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      color: Colors.transparent,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Image.asset(
+                                      'Images/download.png',
+                                      height: 20,
+                                      width: 20,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  Widget panUpload(BuildContext context) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Pan Upload',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: blackText,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 1),
+                            Text(
+                              '*',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: appOrangeTextColor,
+                                fontSize: 14 / Constant.getTextScale(context),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        DottedBorder(
+                          radius: const Radius.circular(10),
+                          dashPattern: const [4, 3],
+                          color: const Color(0xFFBFC3D3),
+                          strokeWidth: 1,
+                          child: Container(
+                            color: appLightGreyContainer,
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    uploadedPassbookImage != null
+                                        ? uploadedPassbookImage!.path
+                                              .split('/')
+                                              .last // <-- file name
+                                        : "No file selected",
+                                    style: GoogleFonts.dmSans(
+                                      color: blackText,
+                                      fontSize: 14 / Constant.getTextScale(context),
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+
+                                const SizedBox(width: 10),
+
+                                GestureDetector(
+                                  onTap: () {
+                                    bottomSheetForPassbook();
+                                  },
+                                  child: Container(
+                                    height: 32,
+                                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      color: Colors.transparent,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Image.asset(
+                                      'Images/download.png',
+                                      height: 20,
+                                      width: 20,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+                }
+
+
+                //plugins {
+                //    id("com.android.application")
+                //    id("kotlin-android")
+                //    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+                //    id("dev.flutter.flutter-gradle-plugin")
+                //}
+                //
+                //android {
+                //    namespace = "com.client.okji"
+                //    compileSdk = flutter.compileSdkVersion
+                //    ndkVersion = flutter.ndkVersion
+                //
+                //    compileOptions {
+                //        sourceCompatibility = JavaVersion.VERSION_11
+                //        targetCompatibility = JavaVersion.VERSION_11
+                //    }
+                //
+                //    kotlinOptions {
+                //        jvmTarget = JavaVersion.VERSION_11.toString()
+                //    }
+                //
+                //    defaultConfig {
+                //        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+                //        applicationId = "com.client.okji"
+                //        // You can update the following values to match your application needs.
+                //        // For more information, see: https://flutter.dev/to/review-gradle-config.
+                //
+                //        minSdk = flutter.minSdkVersion
+                //        targetSdk = flutter.targetSdkVersion
+                //        versionCode = flutter.versionCode
+                //        versionName = flutter.versionName
+                //    }
+                //
+                //    signingConfigs {
+                //        release {
+                //            keyAlias keystoreProperties['keyAlias']
+                //            keyPassword keystoreProperties['keyPassword']
+                //            storeFile keystoreProperties['storeFile'] ?
+                //            file(keystoreProperties['storeFile']) : null
+                //            storePassword keystoreProperties['storePassword']
+                //        }
+                //    }
+                //    buildTypes {
+                //        release {
+                //            // TODO: Add your own signing config for the release build.
+                //            // Signing with the debug keys for now, so `flutter run
+                //            --release` works.
+                //            signingConfig signingConfigs.release
+                //        }
+                //    }
+                //
+                //
+                //    buildTypes {
+                //        release {
+                //            // TODO: Add your own signing config for the release build.
+                //            // Signing with the debug keys for now, so `flutter run --release` works.
+                //            signingConfig = signingConfigs.getByName("debug")
+                //        }
+                //    }
+                //}
+                //
+                //def keystoreProperties = new Properties()
+                //def keystorePropertiesFile = rootProject.file('key.properties')
+                //if (keystorePropertiesFile.exists()) {
+                //    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+                //}
+                //
+                //flutter {
+                //    source = "../.."
+                //}
+
+
+
+                   // Center(
+                          //   child: isLoading
+                          //       ? Shimmer.fromColors(
+                          //           baseColor: Colors.grey.shade300,
+                          //           highlightColor: Colors.grey.shade100,
+                          //           child: Container(
+                          //             height: 24,
+                          //             width: 180,
+                          //             decoration: BoxDecoration(
+                          //               color: Colors.white,
+                          //               borderRadius: BorderRadius.circular(8),
+                          //             ),
+                          //           ),
+                          //         )
+                          //       : Text(
+                          //           "Johnson Business LLP",
+                          //           style: GoogleFonts.urbanist(
+                          //             color: appBlackContainer,
+                          //             fontSize: 20 / Constant.getTextScale(context),
+                          //             fontWeight: FontWeight.w600,
+                          //           ),
+                          //         ),
+                          // ),
+
+                          // const SizedBox(height: 12),

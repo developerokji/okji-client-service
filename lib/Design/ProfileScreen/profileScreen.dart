@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:okjihomeservice/Constant/colors.dart';
-import 'package:okjihomeservice/Constant/constant.dart';
+import 'package:okji/Constant/colors.dart';
+import 'package:okji/Constant/constant.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -13,7 +13,8 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return
+      Scaffold(
       backgroundColor: appWhiteContainer,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight),

@@ -9,12 +9,12 @@ class SliderModel extends Equatable {
   factory SliderModel.fromJson(Map<String, dynamic> json) {
     return SliderModel(
       id: json['id'] ?? 0,
-      imagesLink: json['banner_img_path'] ?? '',
+      imagesLink: json['imagePath'] ?? '',
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {"id": id, "banner_img_path": imagesLink};
+    return {"id": id, "imagePath": imagesLink};
   }
 
   // 🔥 VERY IMPORTANT (used in real apps)

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:okjihomeservice/Constant/colors.dart';
-import 'package:okjihomeservice/Constant/constant.dart';
-import 'package:okjihomeservice/Design/Authentication/OtpScreen/otpScreen.dart';
+import 'package:okji/Constant/colors.dart';
+import 'package:okji/Constant/constant.dart';
+import 'package:okji/Design/Authentication/OtpScreen/otpScreen.dart';
 import 'package:page_transition/page_transition.dart';
 
 class LoginScreen extends StatefulWidget {

@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:okjihomeservice/Constant/colors.dart';
-import 'package:okjihomeservice/Constant/constant.dart';
-import 'package:okjihomeservice/Design/BookingScreen/bookingScreen.dart';
-import 'package:okjihomeservice/Design/HomeScreen/homeScreen.dart';
-import 'package:okjihomeservice/Design/ProfileScreen/profileScreen.dart';
-import 'package:okjihomeservice/Design/TransactionScreen/transactionScreen.dart';
+import 'package:okji/Constant/colors.dart';
+import 'package:okji/Constant/constant.dart';
+import 'package:okji/Design/BookingScreen/bookingScreen.dart';
+import 'package:okji/Design/HomeScreen/homeScreen.dart';
+import 'package:okji/Design/ProfileScreen/profileScreen.dart';
+import 'package:okji/Design/TransactionScreen/transactionScreen.dart';
 
 class BottomNavigationBarPage extends StatefulWidget {
   int selectedIndex = 0;

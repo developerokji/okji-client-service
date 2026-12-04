@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:okjihomeservice/Design/Authentication/LoginScreen/loginScreen.dart';
+import 'package:okji/Design/Authentication/LoginScreen/loginScreen.dart';
 import 'package:page_transition/page_transition.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -10,7 +10,6 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   @override
   void initState() {
     super.initState();

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:okjihomeservice/Constant/colors.dart';
-import 'package:okjihomeservice/Screens/Auth/Login/login.dart';
-import 'package:okjihomeservice/Screens/BottomNavBar/bottomNavBar.dart';
+import 'package:okji/Constant/colors.dart';
+import 'package:okji/Screens/Auth/Login/login.dart';
+import 'package:okji/Screens/BottomNavBar/bottomNavBar.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -36,6 +36,7 @@ class _SplashState extends State<Splash> {
                 type: PageTransitionType.fade,
                 duration: Duration(milliseconds: 900),
                 child: BottomNavBar(selectedIndex: 0),
+                // child: MapPickerScreen(),
               ),
             );
     });

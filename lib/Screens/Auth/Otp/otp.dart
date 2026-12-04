@@ -1,9 +1,14 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:okjihomeservice/Constant/constant.dart';
-import 'package:okjihomeservice/Screens/Auth/Otp/otpBloc.dart';
-import 'package:okjihomeservice/Screens/BottomNavBar/bottomNavBar.dart';
+import 'package:okji/Constant/colors.dart';
+import 'package:okji/Constant/constant.dart';
+import 'package:okji/Screens/Auth/Otp/otpBloc.dart';
+import 'package:okji/Screens/BottomNavBar/bottomNavBar.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:pinput/pinput.dart';
 
@@ -16,17 +21,80 @@ class Otp extends StatefulWidget {
 }
 
 class _OtpState extends State<Otp> {
-  // Custom Design Colors
   final Color appPrimaryColor = const Color(0xFF1A1A1A);
   final Color appGreyBorderColor = const Color(0xFFE5E7EB);
   final Color appRedColor = const Color(0xFFD94B58);
   final Color appLightGreyBg = const Color(0xFFF5F6F8);
   final Color appButtonColor = const Color(0xFF000D1D);
 
+  String role = "customer";
+
+  int secondsRemaining = 15;
+  bool canResend = false;
+  Timer? timer;
+
   final TextEditingController otpController = TextEditingController();
+
+  String otpError = '';
+
   bool isLoading = false;
+  bool isResentLoading = false;
 
   OtpBloc otpBloc = OtpBloc();
+
+  void startTimer() {
+    setState(() {
+      secondsRemaining = 15;
+      canResend = false;
+    });
+
+    timer?.cancel();
+
+    timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (secondsRemaining == 0) {
+        setState(() {
+          canResend = true;
+        });
+        timer.cancel();
+      } else {
+        setState(() {
+          secondsRemaining--;
+        });
+      }
+    });
+  }
+
+  Future<String> getDeviceId() async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+
+    if (Platform.isAndroid) {
+      AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+
+      // Unique Android Device ID
+      return androidInfo.id;
+    } else if (Platform.isIOS) {
+      IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
+
+      // Unique iOS Device ID
+      return iosInfo.identifierForVendor ?? "";
+    }
+
+    return "";
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    otpController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    startTimer();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +106,10 @@ class _OtpState extends State<Otp> {
             isLoading = true;
           }
 
+          if (state is OtpResendLoadingState) {
+            isResentLoading = true;
+          }
+
           if (state is OtpSubmitSuccessState) {
             isLoading = false;
             successPopUpMessage(context);
@@ -45,10 +117,27 @@ class _OtpState extends State<Otp> {
 
           if (state is OtpSubmitErrorState) {
             isLoading = false;
+            otpError = state.otpError;
+          }
+
+          if (state is OtpResendSuccessState) {
+            isLoading = false;
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text("Failed to submit OTP. Please try again."),
+                content: Text(
+                  "Otp send to your number : ${widget.number}",
+                  style: TextStyle(fontWeight: FontWeight.w500),
+                ),
+                backgroundColor: Colors.green,
               ),
+            );
+          }
+
+          if (state is OtpResendErrorState) {
+            isLoading = false;
+            SnackBar(
+              content: Text("Something went wrong."),
+              backgroundColor: Colors.green,
             );
           }
         },
@@ -86,7 +175,10 @@ class _OtpState extends State<Otp> {
               bottomNavigationBar: SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
-                  child: button(context),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min, // ✅ VERY IMPORTANT
+                    children: [button(context)],
+                  ),
                 ),
               ),
             );
@@ -104,18 +196,16 @@ class _OtpState extends State<Otp> {
           children: [
             Text(
               "Verify Your ",
-              style: TextStyle(
-                fontSize: 28 / Constant.getTextScale(context),
-                fontFamily: "BasisGrotesqueArabicProRegular",
+              style: GoogleFonts.poppins(
+                fontSize: 24 / Constant.getTextScale(context),
                 fontWeight: FontWeight.w700,
                 color: appPrimaryColor,
               ),
             ),
             Text(
               "Number.",
-              style: TextStyle(
-                fontSize: 28 / Constant.getTextScale(context),
-                fontFamily: "BasisGrotesqueArabicProRegular",
+              style: GoogleFonts.poppins(
+                fontSize: 24 / Constant.getTextScale(context),
                 fontWeight: FontWeight.w700,
                 color: appRedColor,
               ),
@@ -125,7 +215,7 @@ class _OtpState extends State<Otp> {
         const SizedBox(height: 10),
         RichText(
           text: TextSpan(
-            style: GoogleFonts.dmSans(
+            style: GoogleFonts.poppins(
               fontSize: 12 / Constant.getTextScale(context),
               color: Colors.grey.shade500,
               height: 1.4,
@@ -161,26 +251,49 @@ class _OtpState extends State<Otp> {
           child: Row(
             children: [
               Icon(Icons.info_outline, color: appPrimaryColor, size: 20),
+
               const SizedBox(width: 10),
+
               Expanded(
-                child: RichText(
-                  text: TextSpan(
-                    style: GoogleFonts.albertSans(
-                      fontSize: 14 / Constant.getTextScale(context),
-                      color: appPrimaryColor,
-                    ),
-                    children: [
-                      const TextSpan(text: "Didn’t receive the code?  "),
-                      TextSpan(
-                        text: "Resend Code",
+                child: canResend
+                    ? InkWell(
+                        onTap: () {
+                          otpError = '';
+
+                          otpBloc.add(OtpResendSubmitEvent(widget.number));
+
+                          startTimer();
+                        },
+                        child: RichText(
+                          text: TextSpan(
+                            style: GoogleFonts.albertSans(
+                              fontSize: 12 / Constant.getTextScale(context),
+                              color: appPrimaryColor,
+                            ),
+                            children: [
+                              const TextSpan(
+                                text: "Didn’t receive the code?  ",
+                              ),
+                              TextSpan(
+                                text: "Resend Code",
+                                style: GoogleFonts.albertSans(
+                                  color: appRedColor,
+                                  fontSize: 14 / Constant.getTextScale(context),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                    : Text(
+                        "Resend OTP in $secondsRemaining sec",
                         style: GoogleFonts.albertSans(
-                          color: appRedColor,
-                          fontWeight: FontWeight.w600,
+                          color: Colors.grey.shade700,
+                          fontSize: 13 / Constant.getTextScale(context),
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
-                    ],
-                  ),
-                ),
               ),
             ],
           ),
@@ -190,69 +303,93 @@ class _OtpState extends State<Otp> {
   }
 
   Widget otpTextField(BuildContext context) {
-    return Pinput(
-      length: 5,
-      controller: otpController,
-      defaultPinTheme: PinTheme(
-        width: 55,
-        height: 55,
-        textStyle: GoogleFonts.albertSans(
-          fontSize: 22 / Constant.getTextScale(context),
-          fontWeight: FontWeight.w700,
-          color: appPrimaryColor,
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Pinput(
+          length: 4,
+          controller: otpController,
+          defaultPinTheme: PinTheme(
+            width: 55,
+            height: 55,
+            textStyle: GoogleFonts.albertSans(
+              fontSize: 22 / Constant.getTextScale(context),
+              fontWeight: FontWeight.w700,
+              color: appPrimaryColor,
+            ),
+            decoration: BoxDecoration(
+              color: appLightGreyBg.withOpacity(0.5),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: appGreyBorderColor),
+            ),
+          ),
+          focusedPinTheme: PinTheme(
+            width: 55,
+            height: 55,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: appPrimaryColor, width: 1.5),
+            ),
+          ),
         ),
-        decoration: BoxDecoration(
-          color: appLightGreyBg.withOpacity(0.5),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: appGreyBorderColor),
+        if (otpError.isEmpty) const SizedBox(height: 8),
+        Text(
+          otpError,
+          style: GoogleFonts.plusJakartaSans(
+            color: redText,
+            fontSize: 12 / Constant.getTextScale(context),
+            fontWeight: FontWeight.w500,
+          ),
         ),
-      ),
-      focusedPinTheme: PinTheme(
-        width: 55,
-        height: 55,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: appPrimaryColor, width: 1.5),
-        ),
-      ),
+      ],
     );
   }
 
   Widget button(BuildContext context) {
-    return SizedBox(
-      height: 52,
-      width: double.infinity,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF001A2C),
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-        ),
-        onPressed: () {
-          otpBloc.add(OtpSubmitEvent(widget.number, otpController.text));
-        },
-        child: isLoading
-            ? const SizedBox(
-                height: 20,
-                width: 20,
-                child: CircularProgressIndicator(
-                  color: Colors.white,
-                  strokeWidth: 2,
+    return isLoading
+        ? const SizedBox(
+            height: 20,
+            width: 20,
+            child: CircularProgressIndicator(
+              color: Color(0xFF001A2C),
+              strokeWidth: 2,
+            ),
+          )
+        : SizedBox(
+            height: 52,
+            width: double.infinity,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF001A2C),
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
                 ),
-              )
-            : Text(
-                "Verify OTP",
+              ),
+              onPressed: () async {
+                otpError = '';
+                String deviceId = await getDeviceId();
+                otpBloc.add(
+                  OtpSubmitEvent(
+                    widget.number,
+                    otpController.text,
+                    role,
+                    deviceId,
+                  ),
+                );
+              },
+              child: Text(
+                "Get OTP",
                 style: GoogleFonts.albertSans(
                   fontSize: 16 / Constant.getTextScale(context),
                   color: Colors.white,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-      ),
-    );
+            ),
+          );
   }
 
   successPopUpMessage(BuildContext context) {

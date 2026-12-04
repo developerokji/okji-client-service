@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:okjihomeservice/Constant/colors.dart';
-import 'package:okjihomeservice/Constant/constant.dart';
-import 'package:okjihomeservice/Design/Authentication/OtpScreen/otpScreen.dart';
-import 'package:okjihomeservice/Screens/Auth/Login/loginBloc.dart';
-import 'package:okjihomeservice/Screens/Auth/Otp/otp.dart';
+import 'package:okji/Constant/colors.dart';
+import 'package:okji/Constant/constant.dart';
+import 'package:okji/Design/Authentication/OtpScreen/otpScreen.dart';
+import 'package:okji/Screens/Auth/Login/loginBloc.dart';
+import 'package:okji/Screens/Auth/Otp/otp.dart';
 import 'package:page_transition/page_transition.dart';
 
 class Login extends StatefulWidget {
@@ -17,6 +18,8 @@ class Login extends StatefulWidget {
 
 class _LoginState extends State<Login> {
   TextEditingController mobileController = TextEditingController();
+
+  String mobileError = '';
 
   bool isLoading = false;
 
@@ -46,9 +49,7 @@ class _LoginState extends State<Login> {
 
           if (state is LoginSubmitErrorState) {
             isLoading = false;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text("Failed to send OTP. Please try again.")),
-            );
+            mobileError = state.mobileError;
           }
         },
         child: BlocBuilder<LoginBloc, LoginState>(
@@ -77,41 +78,7 @@ class _LoginState extends State<Login> {
                   padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
                   child: Column(
                     mainAxisSize: MainAxisSize.min, // ✅ VERY IMPORTANT
-                    children: [
-                      button(context),
-                      const SizedBox(height: 8),
-                      InkWell(
-                        onTap: () {
-                          // Navigator.push(
-                          //   context,
-                          //   PageTransition(
-                          //     type: PageTransitionType.rightToLeft,
-                          //     child: const Registration(),
-                          //   ),
-                          // );
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              "Don’t have account? ",
-                              style: TextStyle(
-                                fontSize: 14 / Constant.getTextScale(context),
-                                color: Colors.grey.shade700,
-                              ),
-                            ),
-                            Text(
-                              " Register",
-                              style: TextStyle(
-                                fontSize: 14 / Constant.getTextScale(context),
-                                color: appRedColor,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                    children: [button(context)],
                   ),
                 ),
               ),
@@ -128,25 +95,23 @@ class _LoginState extends State<Login> {
       children: [
         Text(
           "Enter your number to",
-          style: TextStyle(
-            fontSize: 28 / Constant.getTextScale(context),
-            fontFamily: "BasisGrotesqueArabicProRegular",
+          style: GoogleFonts.poppins(
+            fontSize: 24 / Constant.getTextScale(context),
             fontWeight: FontWeight.w700,
             color: blackText,
           ),
         ),
         Text(
           "Get started.",
-          style: TextStyle(
-            fontSize: 28 / Constant.getTextScale(context),
-            fontFamily: "BasisGrotesqueArabicProRegular",
+          style: GoogleFonts.poppins(
+            fontSize: 24 / Constant.getTextScale(context),
             fontWeight: FontWeight.w700,
             color: appRedColor,
           ),
         ),
         const SizedBox(height: 10),
         Text(
-          "We verify numbers to protect our community and ensure real connections.",
+          "Your number is verified to enhance security and support meaningful connections.",
           style: TextStyle(
             fontSize: 14 / Constant.getTextScale(context),
             fontFamily: "BasisGrotesqueArabicProRegular",
@@ -179,9 +144,8 @@ class _LoginState extends State<Login> {
               const SizedBox(width: 8),
               Text(
                 "+91",
-                style: TextStyle(
-                  fontSize: 16 / Constant.getTextScale(context),
-                  fontFamily: "BasisGrotesqueArabicProRegular",
+                style: GoogleFonts.poppins(
+                  fontSize: 14 / Constant.getTextScale(context),
                   fontWeight: FontWeight.w600,
                   color: blackText,
                 ),
@@ -192,25 +156,36 @@ class _LoginState extends State<Login> {
               Expanded(
                 child: TextField(
                   keyboardType: TextInputType.phone,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(10),
+                  ],
                   controller: mobileController,
                   decoration: InputDecoration(
                     hintText: "Please enter mobile number",
-                    hintStyle: TextStyle(
-                      fontSize: 16 / Constant.getTextScale(context),
-                      fontFamily: "BasisGrotesqueArabicProRegular",
+                    hintStyle: GoogleFonts.poppins(
+                      fontSize: 12 / Constant.getTextScale(context),
                       color: Colors.grey.shade400,
                     ),
                     border: InputBorder.none,
                     isDense: true,
                   ),
-                  style: TextStyle(
-                    fontSize: 16 / Constant.getTextScale(context),
-                    fontFamily: "BasisGrotesqueArabicProRegular",
+                  style: GoogleFonts.poppins(
+                    fontSize: 14 / Constant.getTextScale(context),
                     color: blackText,
                   ),
                 ),
               ),
             ],
+          ),
+        ),
+        if (mobileError.isEmpty) const SizedBox(height: 6),
+        Text(
+          mobileError,
+          style: GoogleFonts.plusJakartaSans(
+            color: redText,
+            fontSize: 12 / Constant.getTextScale(context),
+            fontWeight: FontWeight.w500,
           ),
         ),
         const SizedBox(height: 20),
@@ -226,9 +201,8 @@ class _LoginState extends State<Login> {
               const SizedBox(width: 10),
               Text(
                 "We’ll send you a verification code.",
-                style: TextStyle(
-                  fontSize: 14 / Constant.getTextScale(context),
-                  fontFamily: "BasisGrotesqueArabicProRegular",
+                style: GoogleFonts.poppins(
+                  fontSize: 12 / Constant.getTextScale(context),
                   color: Colors.grey.shade700,
                 ),
               ),
@@ -241,30 +215,31 @@ class _LoginState extends State<Login> {
   }
 
   Widget button(BuildContext context) {
-    return SizedBox(
-      height: 52,
-      width: double.infinity,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF001A2C),
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-        ),
-        onPressed: () {
-          loginBloc.add(LoginSubmitEvent(mobileController.text));
-        },
-        child: isLoading
-            ? const SizedBox(
-                height: 20,
-                width: 20,
-                child: CircularProgressIndicator(
-                  color: Colors.white,
-                  strokeWidth: 2,
+    return isLoading
+        ? const SizedBox(
+            height: 20,
+            width: 20,
+            child: CircularProgressIndicator(
+              color: Color(0xFF001A2C),
+              strokeWidth: 2,
+            ),
+          )
+        : SizedBox(
+            height: 52,
+            width: double.infinity,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF001A2C),
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
                 ),
-              )
-            : Text(
+              ),
+              onPressed: () {
+                mobileError = '';
+                loginBloc.add(LoginSubmitEvent(mobileController.text));
+              },
+              child: Text(
                 "Get OTP",
                 style: GoogleFonts.albertSans(
                   fontSize: 16 / Constant.getTextScale(context),
@@ -272,7 +247,7 @@ class _LoginState extends State<Login> {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-      ),
-    );
+            ),
+          );
   }
 }

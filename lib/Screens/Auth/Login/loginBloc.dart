@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:okjihomeservice/Constant/api.dart';
+import 'package:okji/Constant/api.dart';
 
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
   LoginBloc() : super(LoginInitialState()) {
@@ -12,8 +12,27 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
 
       if (value['success'] == true) {
         emit(LoginSubmitSuccessState());
-      } else {
-        emit(LoginSubmitErrorState());
+      }
+
+      String mobileError = '';
+
+      final errors = value['error'];
+
+      if (errors != null) {
+        for (var error in errors) {
+          String message = error['message'].toString();
+
+          List path = error['path'];
+
+          if (path.contains('phone')) {
+            mobileError = message;
+          }
+        }
+      }
+
+      // ERROR STATE
+      if (mobileError.isNotEmpty) {
+        emit(LoginSubmitErrorState(mobileError));
       }
     });
   }
@@ -39,4 +58,8 @@ class LoginLoadedState extends LoginState {}
 
 class LoginSubmitSuccessState extends LoginState {}
 
-class LoginSubmitErrorState extends LoginState {}
+class LoginSubmitErrorState extends LoginState {
+  String mobileError;
+
+  LoginSubmitErrorState(this.mobileError);
+}

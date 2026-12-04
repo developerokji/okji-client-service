@@ -1,12 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:okjihomeservice/Constant/colors.dart';
-import 'package:okjihomeservice/Constant/constant.dart';
-import 'package:okjihomeservice/Design/BookingScreen/bookingScreen.dart';
-import 'package:okjihomeservice/Design/HomeScreen/homeScreen.dart';
-import 'package:okjihomeservice/Design/ProfileScreen/profileScreen.dart';
-import 'package:okjihomeservice/Design/TransactionScreen/transactionScreen.dart';
-import 'package:okjihomeservice/Screens/Home/home.dart';
+import 'package:okji/Constant/colors.dart';
+import 'package:okji/Constant/constant.dart';
+import 'package:okji/Design/BookingScreen/bookingScreen.dart';
+import 'package:okji/Design/HomeScreen/homeScreen.dart';
+import 'package:okji/Design/ProfileScreen/profileScreen.dart';
+import 'package:okji/Design/TransactionScreen/transactionScreen.dart';
+import 'package:okji/Screens/Booking/booking.dart';
+import 'package:okji/Screens/Home/home.dart';
+import 'package:okji/Screens/Profile/profile.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:okji/Screens/Transactions/transactions.dart';
 
 class BottomNavBar extends StatefulWidget {
   int selectedIndex = 0;
@@ -22,9 +26,9 @@ class _BottomNavBarState extends State<BottomNavBar> {
 
   static final List<Widget> _widgetOptions = <Widget>[
     const Home(),
-    const BookingScreen(),
-    const TransactionScreen(),
-    const ProfileScreen(),
+    const Booking(),
+    const Transactions(),
+    const Profile(),
   ];
 
   @override
@@ -45,7 +49,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
     final screenHeight = MediaQuery.of(context).size.height;
 
     // Responsive values
-    final iconSize = screenWidth * 0.07; // Adjust as needed
+    final iconSize = screenWidth * 0.07;
     final fontSize = screenHeight * 0.016;
     return Scaffold(
       extendBodyBehindAppBar: false,
@@ -80,12 +84,9 @@ class _BottomNavBarState extends State<BottomNavBar> {
                       horizontal: 5,
                       vertical: 6,
                     ),
-                    child: Image.asset(
-                      _selectedIndex == 0
-                          ? 'Images/home.png'
-                          : 'Images/home.png',
-                      height: iconSize,
-                      width: iconSize,
+                    child: Icon(
+                      Icons.home_outlined,
+                      size: iconSize,
                       color: _selectedIndex == 0
                           ? appRedContainer
                           : Colors.grey,
@@ -99,12 +100,9 @@ class _BottomNavBarState extends State<BottomNavBar> {
                       horizontal: 5,
                       vertical: 6,
                     ),
-                    child: Image.asset(
-                      _selectedIndex == 1
-                          ? 'Images/notificationIcon.png'
-                          : 'Images/notificationIcon.png',
-                      height: iconSize,
-                      width: iconSize,
+                    child: Icon(
+                      Icons.calendar_month_outlined,
+                      size: iconSize,
                       color: _selectedIndex == 1
                           ? appRedContainer
                           : Colors.grey,
@@ -118,12 +116,9 @@ class _BottomNavBarState extends State<BottomNavBar> {
                       horizontal: 5,
                       vertical: 6,
                     ),
-                    child: Image.asset(
-                      _selectedIndex == 2
-                          ? 'Images/transactionIcon.png'
-                          : 'Images/transactionIcon.png',
-                      height: iconSize,
-                      width: iconSize,
+                    child: Icon(
+                      Icons.receipt_long_outlined,
+                      size: iconSize,
                       color: _selectedIndex == 2
                           ? appRedContainer
                           : Colors.grey,
@@ -137,12 +132,9 @@ class _BottomNavBarState extends State<BottomNavBar> {
                       horizontal: 5,
                       vertical: 6,
                     ),
-                    child: Image.asset(
-                      _selectedIndex == 3
-                          ? 'Images/profileIcon.png'
-                          : 'Images/profileIcon.png',
-                      height: iconSize,
-                      width: iconSize,
+                    child: Icon(
+                      Icons.person_outline,
+                      size: iconSize,
                       color: _selectedIndex == 3
                           ? appRedContainer
                           : Colors.grey,
@@ -155,15 +147,13 @@ class _BottomNavBarState extends State<BottomNavBar> {
               currentIndex: _selectedIndex,
               selectedItemColor: appRedContainer,
               unselectedItemColor: Colors.grey,
-              selectedLabelStyle: TextStyle(
+              selectedLabelStyle: GoogleFonts.outfit(
                 fontWeight: FontWeight.w600,
-                fontFamily: "BasisGrotesqueArabicPro",
                 fontSize: 14 / Constant.getTextScale(context),
                 color: appRedContainer,
               ),
-              unselectedLabelStyle: TextStyle(
+              unselectedLabelStyle: GoogleFonts.outfit(
                 fontWeight: FontWeight.w600,
-                fontFamily: "BasisGrotesqueArabicPro",
                 fontSize: 12 / Constant.getTextScale(context),
                 color: Colors.grey,
               ),

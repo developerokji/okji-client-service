@@ -3,9 +3,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
-import 'package:okjihomeservice/Constant/colors.dart';
-import 'package:okjihomeservice/Constant/constant.dart';
-import 'package:okjihomeservice/Model/ServiceModel.dart';
+import 'package:okji/Constant/colors.dart';
+import 'package:okji/Constant/constant.dart';
+import 'package:okji/Model/CategoryModel.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:text_scroll/text_scroll.dart';
 
@@ -17,17 +17,17 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  List<ServiceModel> servicesList = [
-    ServiceModel(
-      id: "1",
-      title: "Electrician",
-      image: "Images/electrician.png",
-    ),
-    ServiceModel(id: "1", title: "Plumber", image: "Images/salonService.svg"),
-    ServiceModel(id: "1", title: "Carpenter", image: "Images/salonService.svg"),
-    ServiceModel(id: "1", title: "Painter", image: "Images/salonService.svg"),
-    ServiceModel(id: "1", title: "Cleaning", image: "Images/salonService.svg"),
-  ];
+  // List<ServiceModel> servicesList = [
+  //   ServiceModel(
+  //     id: "1",
+  //     title: "Electrician",
+  //     image: "Images/electrician.png",
+  //   ),
+  //   ServiceModel(id: "1", title: "Plumber", image: "Images/salonService.svg"),
+  //   ServiceModel(id: "1", title: "Carpenter", image: "Images/salonService.svg"),
+  //   ServiceModel(id: "1", title: "Painter", image: "Images/salonService.svg"),
+  //   ServiceModel(id: "1", title: "Cleaning", image: "Images/salonService.svg"),
+  // ];
 
   final List<String> sliders = [
     'Images/slider.png',
@@ -37,8 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return
-      Scaffold(
+    return Scaffold(
       backgroundColor: newGrey,
       appBar: AppBar(
         toolbarHeight: 80, // ✅ increase height here
@@ -125,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
             topHeading(context),
             searchBar(context),
             showMore(context),
-            services(context),
+            // services(context),
             sliderTop(context),
             // lottieAnimation(context),
           ],
@@ -303,69 +302,69 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget services(BuildContext context) {
-    return Container(
-      color: newGrey,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: SizedBox(
-        height: 110,
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: servicesList.length,
-          itemBuilder: (context, index) {
-            final service = servicesList[index];
-
-            return InkWell(
-              onTap: () {
-                // Navigator.push(
-                //   context,
-                //   PageTransition(
-                //     type: PageTransitionType.fade,
-                //     child: SubCategoryWithProducts(),
-                //   ),
-                // );
-              },
-              child: Container(
-                width: 90,
-                margin: const EdgeInsets.only(right: 8),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      height: 85,
-                      width: 85,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFFE0E0E0)),
-                      ),
-                      child:
-                          // Container(),
-                          Image.asset(
-                            'Images/electrician.png',
-                            fit: BoxFit.contain,
-                          ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      service.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.inter(
-                        fontSize: 12 / Constant.getTextScale(context),
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
+  // Widget services(BuildContext context) {
+  //   return Container(
+  //     color: newGrey,
+  //     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+  //     child: SizedBox(
+  //       height: 110,
+  //       child: ListView.builder(
+  //         scrollDirection: Axis.horizontal,
+  //         itemCount: servicesList.length,
+  //         itemBuilder: (context, index) {
+  //           final service = servicesList[index];
+  //
+  //           return InkWell(
+  //             onTap: () {
+  //               // Navigator.push(
+  //               //   context,
+  //               //   PageTransition(
+  //               //     type: PageTransitionType.fade,
+  //               //     child: SubCategoryWithProducts(),
+  //               //   ),
+  //               // );
+  //             },
+  //             child: Container(
+  //               width: 90,
+  //               margin: const EdgeInsets.only(right: 8),
+  //               child: Column(
+  //                 mainAxisSize: MainAxisSize.min,
+  //                 children: [
+  //                   Container(
+  //                     height: 85,
+  //                     width: 85,
+  //                     decoration: BoxDecoration(
+  //                       color: Colors.white,
+  //                       borderRadius: BorderRadius.circular(16),
+  //                       border: Border.all(color: const Color(0xFFE0E0E0)),
+  //                     ),
+  //                     child:
+  //                         // Container(),
+  //                         Image.asset(
+  //                           'Images/electrician.png',
+  //                           fit: BoxFit.contain,
+  //                         ),
+  //                   ),
+  //                   const SizedBox(height: 8),
+  //                   Text(
+  //                     service.title,
+  //                     maxLines: 2,
+  //                     overflow: TextOverflow.ellipsis,
+  //                     textAlign: TextAlign.center,
+  //                     style: GoogleFonts.inter(
+  //                       fontSize: 12 / Constant.getTextScale(context),
+  //                       fontWeight: FontWeight.w500,
+  //                     ),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //           );
+  //         },
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget lottieAnimation(BuildContext context) {
     return Container(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:okjihomeservice/Constant/constant.dart';
-import 'package:okjihomeservice/Design/BottomNavigationBarPage/bottomNavigationBarPage.dart';
+import 'package:okji/Constant/constant.dart';
+import 'package:okji/Design/BottomNavigationBarPage/bottomNavigationBarPage.dart';
 import 'package:pinput/pinput.dart';
 
 class OtpScreen extends StatefulWidget {
@@ -70,9 +70,8 @@ class _OtpScreenState extends State<OtpScreen> {
           children: [
             Text(
               "Verify Your ",
-              style: TextStyle(
+              style: GoogleFonts.poppins(
                 fontSize: 28 / Constant.getTextScale(context),
-                fontFamily: "BasisGrotesqueArabicProRegular",
                 fontWeight: FontWeight.w700,
                 color: appPrimaryColor,
               ),
