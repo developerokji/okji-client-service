@@ -39,25 +39,68 @@ class BookingDetailsBloc
       emit(BookingDetailsLoadingState());
 
       var paymentResponse = await bookingsApi.bookingsPayment(event.bookingId);
+      if (paymentResponse['success'] == true &&
+          paymentResponse['data'] != null) {
+        PaymentSessionModel paymentSessionModel = PaymentSessionModel.fromJson(
+          paymentResponse['data'],
+        );
 
-      PaymentSessionModel paymentSessionModel = PaymentSessionModel.fromJson(
-        paymentResponse['data'],
-      );
-
-      emit(
-        PaymentSessionLoadedState(paymentSessionModel),
-      ); // ✅ fixed: correct state type
+        emit(PaymentSessionLoadedState(paymentSessionModel));
+      } else {
+        emit(
+          PaymentVerifyErrorState(
+            paymentResponse['message']?.toString() ??
+                'Unable to start payment. Please try again.',
+          ),
+        );
+      }
     });
 
     on<VerifyPaymentEvent>((event, emit) async {
       emit(VerifyPaymentLoadingState());
 
       var verifyResponse = await bookingsApi.verifyPayment(event.orderId);
+      final bool isVerified =
+          verifyResponse['success'] == true &&
+          verifyResponse['data'] != null &&
+          verifyResponse['data']['verified'] == true;
 
-      if (verifyResponse['success'] == true) {
+      if (isVerified) {
         emit(PaymentVerifiedState());
       } else {
-        emit(PaymentVerifyErrorState());
+        String reason =
+            verifyResponse['data']?['reason']?.toString() ??
+            verifyResponse['message']?.toString() ??
+            'Payment was not completed. Please retry payment.';
+        emit(PaymentVerifyErrorState(reason));
+      }
+    });
+
+    on<RefundBookingPaymentEvent>((event, emit) async {
+      emit(BookingDetailsLoadingState());
+
+      var refundResponse = await bookingsApi.refundPayment(
+        event.id,
+        event.reason,
+      );
+
+      var detailsResponse = await bookingsApi.getBookingsDetails(event.id);
+      if (detailsResponse['data'] != null) {
+        BookingDetailsModel bookingDetails = BookingDetailsModel.fromJson(
+          detailsResponse['data'],
+        );
+        emit(BookingDetailsLoadedState(bookingDetails));
+      }
+
+      if (refundResponse['success'] == true) {
+        emit(BookingRefundSuccessState());
+      } else {
+        emit(
+          PaymentVerifyErrorState(
+            refundResponse['message']?.toString() ??
+                'Failed to process refund. Please try again.',
+          ),
+        );
       }
     });
   }
@@ -90,6 +133,13 @@ class VerifyPaymentEvent extends BookingDetailsEvent {
   VerifyPaymentEvent(this.orderId);
 }
 
+class RefundBookingPaymentEvent extends BookingDetailsEvent {
+  final int id;
+  final String reason;
+
+  RefundBookingPaymentEvent(this.id, this.reason);
+}
+
 abstract class BookingDetailsState {}
 
 class BookingDetailsInitialState extends BookingDetailsState {}
@@ -112,4 +162,12 @@ class VerifyPaymentLoadingState extends BookingDetailsState {}
 
 class PaymentVerifiedState extends BookingDetailsState {}
 
-class PaymentVerifyErrorState extends BookingDetailsState {}
+class BookingRefundSuccessState extends BookingDetailsState {}
+
+class PaymentVerifyErrorState extends BookingDetailsState {
+  final String message;
+
+  PaymentVerifyErrorState([
+    this.message = 'Payment was not completed. Please try again.',
+  ]);
+}

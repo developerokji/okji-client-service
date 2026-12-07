@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class AppConstants {
   static const String appApiLink = "https://dev-api.okjii.com/api/v1";
+  // static const String appApiLink = "http://localhost:5000/api/v1";
   // static const String appApiLink = "https://api.okjii.com/api/v1";
   static const String AUTH_TOKEN = '1234';
 }
@@ -366,6 +367,22 @@ class BookingsApi {
         "Authorization": "Bearer $accessToken",
         "Content-Type": "application/json",
       },
+    );
+
+    return jsonDecode(response.body);
+  }
+
+  Future<dynamic> refundPayment(int bookingId, String reason) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String accessToken = prefs.getString('token').toString();
+
+    final response = await client.post(
+      Uri.parse('${AppConstants.appApiLink}/payments/refund/$bookingId'),
+      headers: {
+        "Authorization": "Bearer $accessToken",
+        "Content-Type": "application/json",
+      },
+      body: jsonEncode({"reason": reason}),
     );
 
     return jsonDecode(response.body);

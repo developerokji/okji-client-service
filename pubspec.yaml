@@ -39,7 +39,7 @@ dependencies:
   flutter_bloc:
   google_fonts:
   pinput:
-  page_transition:
+  page_transition: ^2.2.2
   carousel_slider:
   lottie:
   text_scroll:

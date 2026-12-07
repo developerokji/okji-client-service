@@ -198,7 +198,16 @@ class _BookingState extends State<Booking> {
 
   // ─── Card ───────────────────
   Widget _buildCard(BookingModel booking) {
-    String name = booking.acceptedPartnerName ?? 'Unknown Client';
+    final bool isPaid = booking.customerPayment.toLowerCase() == 'received';
+    final bool isCancelled = booking.workStatus.toLowerCase() == 'cancel';
+    String name = (booking.acceptedPartnerName != null &&
+            booking.acceptedPartnerName!.trim().isNotEmpty)
+        ? booking.acceptedPartnerName!
+        : isCancelled
+            ? 'Booking Cancelled'
+            : isPaid
+                ? 'Finding Partner...'
+                : 'Payment Pending';
     String initial = name.isNotEmpty ? name[0].toUpperCase() : '?';
 
     // Status Colors

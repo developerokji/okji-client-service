@@ -5,11 +5,13 @@ import 'package:okji/Model/CartItemModel.dart';
 import 'package:okji/Model/CartModel.dart';
 import 'package:okji/Model/CartSummaryModel.dart';
 import 'package:okji/Model/DatesModel.dart';
+import 'package:okji/Model/PaymentSessionModel.dart';
 import 'package:okji/Model/SlotModel.dart';
 
 class CartBloc extends Bloc<CartEvent, CartState> {
   CartBloc() : super(CartInitialState()) {
     CartApi cartApi = CartApi();
+    BookingsApi bookingsApi = BookingsApi();
 
     on<CartLoadEvent>((event, emit) async {
       emit(CartLoadingState());
@@ -191,8 +193,22 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         event.workTime,
       );
 
-      if (response['success'] == true) {
-        emit(CreateBookingSuccessState());
+      if (response['success'] == true && response['data'] != null) {
+        final int bookingId = response['data']['id'] ?? 0;
+
+        var paymentResponse = await bookingsApi.bookingsPayment(bookingId);
+        if (paymentResponse['success'] == true &&
+            paymentResponse['data'] != null) {
+          PaymentSessionModel paymentSession = PaymentSessionModel.fromJson(
+            paymentResponse['data'],
+          );
+          emit(CreateBookingPaymentSessionState(bookingId, paymentSession));
+        } else {
+          String payErr =
+              paymentResponse['message']?.toString() ??
+              "Order placed, but could not start payment. Please retry payment.";
+          emit(CartPaymentFailedState(bookingId, payErr));
+        }
       } else {
         String errorMessage =
             response['message']?.toString() ??
@@ -200,6 +216,43 @@ class CartBloc extends Bloc<CartEvent, CartState> {
             "Booking failed. Please try again.";
 
         emit(CreateBookingErrorState(errorMessage));
+      }
+    });
+
+    on<CartRetryPaymentEvent>((event, emit) async {
+      emit(CartVerifyPaymentLoadingState());
+      var paymentResponse = await bookingsApi.bookingsPayment(event.bookingId);
+      if (paymentResponse['success'] == true &&
+          paymentResponse['data'] != null) {
+        PaymentSessionModel paymentSession = PaymentSessionModel.fromJson(
+          paymentResponse['data'],
+        );
+        emit(CreateBookingPaymentSessionState(event.bookingId, paymentSession));
+      } else {
+        String payErr =
+            paymentResponse['message']?.toString() ??
+            "Could not initiate payment retry. Please try again.";
+        emit(CartPaymentFailedState(event.bookingId, payErr));
+      }
+    });
+
+    on<CartVerifyPaymentEvent>((event, emit) async {
+      emit(CartVerifyPaymentLoadingState());
+
+      var verifyResponse = await bookingsApi.verifyPayment(event.orderId);
+      final bool isVerified =
+          verifyResponse['success'] == true &&
+          verifyResponse['data'] != null &&
+          verifyResponse['data']['verified'] == true;
+
+      if (isVerified) {
+        emit(CreateBookingSuccessState(event.bookingId));
+      } else {
+        String reason =
+            verifyResponse['data']?['reason']?.toString() ??
+            verifyResponse['message']?.toString() ??
+            "Payment was not completed. Please retry payment to confirm your booking.";
+        emit(CartPaymentFailedState(event.bookingId, reason));
       }
     });
   }
@@ -242,6 +295,17 @@ class CreateBookingEvent extends CartEvent {
   String workTime;
 
   CreateBookingEvent(this.cartId, this.workDate, this.workTime);
+}
+
+class CartRetryPaymentEvent extends CartEvent {
+  final int bookingId;
+  CartRetryPaymentEvent(this.bookingId);
+}
+
+class CartVerifyPaymentEvent extends CartEvent {
+  final int bookingId;
+  final String orderId;
+  CartVerifyPaymentEvent(this.bookingId, this.orderId);
 }
 
 // States
@@ -295,7 +359,26 @@ class CartUpdateErrorState extends CartState {}
 
 class CreateBookingLoadingState extends CartState {}
 
-class CreateBookingSuccessState extends CartState {}
+class CreateBookingPaymentSessionState extends CartState {
+  final int bookingId;
+  final PaymentSessionModel paymentSession;
+
+  CreateBookingPaymentSessionState(this.bookingId, this.paymentSession);
+}
+
+class CartVerifyPaymentLoadingState extends CartState {}
+
+class CreateBookingSuccessState extends CartState {
+  final int bookingId;
+  CreateBookingSuccessState([this.bookingId = 0]);
+}
+
+class CartPaymentFailedState extends CartState {
+  final int bookingId;
+  final String reason;
+
+  CartPaymentFailedState(this.bookingId, this.reason);
+}
 
 class CartDatesErrorState extends CartState {
   String error;

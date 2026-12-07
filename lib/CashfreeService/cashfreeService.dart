@@ -24,7 +24,9 @@ class CashfreeService {
     // ─────────────────────────────────────────────────────────
     // Switch to CFEnvironment.PRODUCTION before going live.
     // ─────────────────────────────────────────────────────────
-    const cfEnvironment = CFEnvironment.SANDBOX;
+    final cfEnvironment = session.environment.toLowerCase() == 'production'
+        ? CFEnvironment.PRODUCTION
+        : CFEnvironment.SANDBOX;
 
     try {
       // 1. Build the payment session using orderId + paymentSessionId from backend

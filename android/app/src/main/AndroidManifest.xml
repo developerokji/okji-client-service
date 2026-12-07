@@ -8,6 +8,7 @@
     <application
         android:label="OKJI"
         android:name="${applicationName}"
+        android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher">
 
         <!-- Google Maps API Key -->

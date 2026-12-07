@@ -12,8 +12,10 @@ import 'package:okji/Model/CartSummaryModel.dart';
 import 'package:okji/Model/DatesModel.dart';
 import 'package:okji/Model/SlotModel.dart';
 import 'package:okji/Screens/Address/address.dart';
+import 'package:okji/Screens/Booking/BookingDetails/bookingDetails.dart';
 import 'package:okji/Screens/BottomNavBar/bottomNavBar.dart';
 import 'package:okji/Screens/Cart/cartBloc.dart';
+import 'package:okji/CashfreeService/cashfreeService.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -196,6 +198,30 @@ class _CartState extends State<Cart> {
               slotTime = '';
               slotsModel.clear();
             });
+          }
+
+          if (state is CreateBookingPaymentSessionState) {
+            setState(() => isLoading = false);
+            CashfreeService.openPayment(
+              session: state.paymentSession,
+              onAnyResult: (orderId) {
+                _cartBloc.add(CartVerifyPaymentEvent(state.bookingId, orderId));
+              },
+            );
+          }
+
+          if (state is CartVerifyPaymentLoadingState) {
+            setState(() => isLoading = true);
+          }
+
+          if (state is CreateBookingSuccessState) {
+            setState(() => isLoading = false);
+            _showSuccessPopup(context);
+          }
+
+          if (state is CartPaymentFailedState) {
+            setState(() => isLoading = false);
+            _showPaymentFailedDialog(context, state.bookingId, state.reason);
           }
         },
         child: BlocBuilder<CartBloc, CartState>(
@@ -1032,12 +1058,31 @@ class _CartState extends State<Cart> {
                   });
                 }
 
+                if (state is CreateBookingPaymentSessionState) {
+                  setModalState(() {
+                    isCreateBookingLoading = false;
+                  });
+                  if (Navigator.canPop(bottomSheetContext)) {
+                    Navigator.pop(bottomSheetContext);
+                  }
+                }
+
                 if (state is CreateBookingSuccessState) {
                   setModalState(() {
                     isCreateBookingLoading = false;
                   });
-                  Navigator.pop(bottomSheetContext);
-                  _showSuccessPopup(context);
+                  if (Navigator.canPop(bottomSheetContext)) {
+                    Navigator.pop(bottomSheetContext);
+                  }
+                }
+
+                if (state is CartPaymentFailedState) {
+                  setModalState(() {
+                    isCreateBookingLoading = false;
+                  });
+                  if (Navigator.canPop(bottomSheetContext)) {
+                    Navigator.pop(bottomSheetContext);
+                  }
                 }
 
                 if (state is CreateBookingErrorState) {
@@ -1376,7 +1421,7 @@ class _CartState extends State<Cart> {
                                     ),
                                   )
                                 : Text(
-                                    "Confirm & Proceed",
+                                    "Confirm & Pay",
                                     style: GoogleFonts.poppins(
                                       fontSize:
                                           15 / Constant.getTextScale(context),
@@ -1443,7 +1488,7 @@ class _CartState extends State<Cart> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  "Booking Created!",
+                  "Payment Confirmed!",
                   style: GoogleFonts.poppins(
                     fontSize: 18 / Constant.getTextScale(context),
                     fontWeight: FontWeight.w700,
@@ -1452,12 +1497,147 @@ class _CartState extends State<Cart> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  "Successfully reserved your service slot.",
+                  "Your booking is confirmed and nearby partners have been notified.",
                   textAlign: TextAlign.center,
                   style: GoogleFonts.poppins(
                     fontSize: 13 / Constant.getTextScale(context),
                     fontWeight: FontWeight.w400,
                     color: textGrey,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _showPaymentFailedDialog(
+    BuildContext context,
+    int bookingId,
+    String reason,
+  ) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: const EdgeInsets.all(20),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.1),
+                  blurRadius: 16,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: appRedContainer.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.error_outline_rounded,
+                    color: appRedContainer,
+                    size: 36,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  "Payment Incomplete",
+                  style: GoogleFonts.poppins(
+                    fontSize: 18 / Constant.getTextScale(context),
+                    fontWeight: FontWeight.w700,
+                    color: textDark,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  reason,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.poppins(
+                    fontSize: 13 / Constant.getTextScale(context),
+                    fontWeight: FontWeight.w400,
+                    color: textGrey,
+                  ),
+                ),
+                const SizedBox(height: 22),
+                SizedBox(
+                  width: double.infinity,
+                  height: 46,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: appRedContainer,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.pop(dialogContext);
+                      _cartBloc.add(CartRetryPaymentEvent(bookingId));
+                    },
+                    child: Text(
+                      "Retry Payment Now",
+                      style: GoogleFonts.poppins(
+                        fontSize: 14 / Constant.getTextScale(context),
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  height: 44,
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: borderColor),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.pop(dialogContext);
+                      if (bookingId > 0) {
+                        Navigator.pushReplacement(
+                          context,
+                          PageTransition(
+                            type: PageTransitionType.fade,
+                            child: BookingDetails(booking: bookingId),
+                          ),
+                        );
+                      } else {
+                        Navigator.of(context).pushAndRemoveUntil(
+                          PageTransition(
+                            child: BottomNavBar(selectedIndex: 1),
+                            type: PageTransitionType.fade,
+                          ),
+                          (route) => false,
+                        );
+                      }
+                    },
+                    child: Text(
+                      "View Order & Pay Later",
+                      style: GoogleFonts.poppins(
+                        fontSize: 13 / Constant.getTextScale(context),
+                        fontWeight: FontWeight.w600,
+                        color: textDark,
+                      ),
+                    ),
                   ),
                 ),
               ],

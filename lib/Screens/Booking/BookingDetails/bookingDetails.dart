@@ -121,7 +121,7 @@ class _BookingDetailsState extends State<BookingDetails> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  'Payment confirmed! ðŸŽ‰',
+                  'Payment confirmed! Nearby partners have been notified.',
                   style: GoogleFonts.poppins(
                     fontSize: 14 / Constant.getTextScale(context),
                     color: Colors.white,
@@ -131,15 +131,38 @@ class _BookingDetailsState extends State<BookingDetails> {
                 duration: const Duration(seconds: 3),
               ),
             );
-            Navigator.pop(context);
+            bookingDetailsBloc.add(BookingDetailsLoadEvent(widget.booking));
           }
 
-          if (state is PaymentVerifyErrorState) {
-            setState(() => isVerifying = false);
+          if (state is BookingRefundSuccessState) {
+            setState(() {
+              isLoading = false;
+              isVerifying = false;
+            });
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  'Something went wrong. Please try again.',
+                  'Booking cancelled and refund initiated successfully.',
+                  style: GoogleFonts.poppins(
+                    fontSize: 14 / Constant.getTextScale(context),
+                    color: Colors.white,
+                  ),
+                ),
+                backgroundColor: Colors.green,
+                duration: const Duration(seconds: 3),
+              ),
+            );
+          }
+
+          if (state is PaymentVerifyErrorState) {
+            setState(() {
+              isLoading = false;
+              isVerifying = false;
+            });
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  state.message,
                   style: GoogleFonts.poppins(
                     fontSize: 14 / Constant.getTextScale(context),
                     color: Colors.white,
@@ -149,6 +172,7 @@ class _BookingDetailsState extends State<BookingDetails> {
                 duration: const Duration(seconds: 3),
               ),
             );
+            bookingDetailsBloc.add(BookingDetailsLoadEvent(widget.booking));
           }
         },
         child: Scaffold(
@@ -259,11 +283,32 @@ class _BookingDetailsState extends State<BookingDetails> {
   }
 
   Widget partnerBox() {
-    final String partnerName = bookingDetails.acceptedPartnerName ?? "Partner";
+    final bool hasPartner = bookingDetails.acceptedPartnerId > 0 &&
+        (bookingDetails.acceptedPartnerName ?? '').trim().isNotEmpty;
+    final bool isPaid =
+        bookingDetails.customerPayment.toLowerCase() == 'received';
+    final bool isCancelled =
+        bookingDetails.workStatus.toLowerCase() == 'cancel';
+
+    final String partnerName = hasPartner
+        ? bookingDetails.acceptedPartnerName!
+        : isCancelled
+            ? "Booking Cancelled"
+            : isPaid
+                ? "Assigning Partner..."
+                : "Awaiting Payment";
     final String initial = partnerName.trim().isNotEmpty
         ? partnerName.trim()[0].toUpperCase()
         : "P";
-    final String partnerPhone = bookingDetails.acceptedPartnerPhone;
+    final String partnerPhone =
+        hasPartner ? bookingDetails.acceptedPartnerPhone : '';
+    final String partnerSubtitle = hasPartner
+        ? partnerPhone
+        : isCancelled
+            ? (bookingDetails.cancellationReason ?? 'Cancelled')
+            : isPaid
+                ? "Partners notified • Waiting for acceptance"
+                : "Complete payment to notify nearby partners";
 
     return Container(
       width: double.infinity,
@@ -311,7 +356,7 @@ class _BookingDetailsState extends State<BookingDetails> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      partnerName.isEmpty ? "Assigned Partner" : partnerName,
+                      partnerName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.poppins(
@@ -320,10 +365,10 @@ class _BookingDetailsState extends State<BookingDetails> {
                         color: textDark,
                       ),
                     ),
-                    if (partnerPhone.isNotEmpty) ...[
+                    if (partnerSubtitle.isNotEmpty) ...[
                       const SizedBox(height: 2),
                       Text(
-                        partnerPhone,
+                        partnerSubtitle,
                         style: GoogleFonts.poppins(
                           fontSize: 12 / Constant.getTextScale(context),
                           fontWeight: FontWeight.w600,
@@ -334,39 +379,40 @@ class _BookingDetailsState extends State<BookingDetails> {
                   ],
                 ),
               ),
-              InkWell(
-                onTap: () => _makePhoneCall(partnerPhone),
-                borderRadius: BorderRadius.circular(20),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xffFEE2E2),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.phone_in_talk_rounded,
-                        color: primaryRed,
-                        size: 16,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        "Call",
-                        style: GoogleFonts.poppins(
-                          fontSize: 12 / Constant.getTextScale(context),
-                          fontWeight: FontWeight.w800,
+              if (hasPartner && partnerPhone.isNotEmpty)
+                InkWell(
+                  onTap: () => _makePhoneCall(partnerPhone),
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xffFEE2E2),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.phone_in_talk_rounded,
                           color: primaryRed,
+                          size: 16,
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 6),
+                        Text(
+                          "Call",
+                          style: GoogleFonts.poppins(
+                            fontSize: 12 / Constant.getTextScale(context),
+                            fontWeight: FontWeight.w800,
+                            color: primaryRed,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
           const SizedBox(height: 14),
@@ -694,15 +740,16 @@ class _BookingDetailsState extends State<BookingDetails> {
         .toLowerCase()
         .replaceAll(RegExp(r'[\s_-]'), '');
 
-    final bool isPaymentPending =
-        cleanWorkStatus == 'paymentpending' ||
-        cleanPaymentStatus == 'paymentpending';
+    final bool isPaid = cleanPaymentStatus == 'received';
+    final bool isCancelledOrClosed =
+        cleanWorkStatus == 'cancel' || cleanWorkStatus == 'close';
 
-    final bool isActive =
-        cleanWorkStatus == 'active' || cleanWorkStatus == 'scheduled';
-
-    final bool isPaymentClickable = isPaymentPending;
-    final bool isCancelClickable = isActive && !isPaymentPending;
+    final bool isPaymentClickable = !isPaid && !isCancelledOrClosed;
+    final bool isCancelClickable =
+        !isCancelledOrClosed &&
+        ['paymentpending', 'pending', 'review', 'active'].contains(
+          cleanWorkStatus,
+        );
 
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
@@ -715,8 +762,12 @@ class _BookingDetailsState extends State<BookingDetails> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: isPaymentClickable
                       ? primaryRed
+                      : isPaid
+                          ? Colors.green.shade600
+                          : Colors.grey.shade300,
+                  disabledBackgroundColor: isPaid
+                      ? Colors.green.shade600
                       : Colors.grey.shade300,
-                  disabledBackgroundColor: Colors.grey.shade300,
                   minimumSize: const Size(double.infinity, 50),
                   elevation: isPaymentClickable ? 4 : 0,
                   shadowColor: isPaymentClickable
@@ -732,10 +783,12 @@ class _BookingDetailsState extends State<BookingDetails> {
                       }
                     : null,
                 child: Text(
-                  "Payment",
+                  isPaid
+                      ? "Paid (₹${formatAmount(bookingDetails.total)})"
+                      : "Pay / Retry (₹${formatAmount(bookingDetails.total)})",
                   style: GoogleFonts.poppins(
-                    fontSize: 14 / Constant.getTextScale(context),
-                    color: isPaymentClickable
+                    fontSize: 13 / Constant.getTextScale(context),
+                    color: (isPaymentClickable || isPaid)
                         ? Colors.white
                         : Colors.grey.shade600,
                     fontWeight: FontWeight.w700,
@@ -765,18 +818,27 @@ class _BookingDetailsState extends State<BookingDetails> {
                 ),
                 onPressed: isCancelClickable
                     ? () {
-                        bookingDetailsBloc.add(
-                          BookingDetailsCancelEvent(
-                            widget.booking,
-                            cancelStatus,
-                          ),
-                        );
+                        if (isPaid) {
+                          bookingDetailsBloc.add(
+                            RefundBookingPaymentEvent(
+                              widget.booking,
+                              'Cancelled and refund requested by customer',
+                            ),
+                          );
+                        } else {
+                          bookingDetailsBloc.add(
+                            BookingDetailsCancelEvent(
+                              widget.booking,
+                              cancelStatus,
+                            ),
+                          );
+                        }
                       }
                     : null,
                 child: Text(
-                  "Cancel Booking",
+                  isPaid ? "Cancel & Refund" : "Cancel Booking",
                   style: GoogleFonts.poppins(
-                    fontSize: 14 / Constant.getTextScale(context),
+                    fontSize: 13 / Constant.getTextScale(context),
                     color: isCancelClickable
                         ? primaryRed
                         : Colors.grey.shade400,

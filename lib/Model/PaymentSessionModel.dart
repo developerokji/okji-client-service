@@ -5,6 +5,7 @@ class PaymentSessionModel extends Equatable {
   final String paymentSessionId;
   final String orderId;
   final double amount;
+  final String environment;
   final bool isNew;
 
   const PaymentSessionModel({
@@ -12,6 +13,7 @@ class PaymentSessionModel extends Equatable {
     required this.paymentSessionId,
     required this.orderId,
     required this.amount,
+    this.environment = 'sandbox',
     required this.isNew,
   });
 
@@ -21,6 +23,7 @@ class PaymentSessionModel extends Equatable {
       paymentSessionId: json['paymentSessionId'] ?? '',
       orderId: json['orderId'] ?? '',
       amount: double.tryParse((json['amount'] ?? 0).toString()) ?? 0.0,
+      environment: (json['environment'] ?? 'sandbox').toString(),
       isNew: json['isNew'] ?? false,
     );
   }
@@ -31,6 +34,7 @@ class PaymentSessionModel extends Equatable {
       paymentSessionId: '',
       orderId: '',
       amount: 0.0,
+      environment: 'sandbox',
       isNew: false,
     );
   }
