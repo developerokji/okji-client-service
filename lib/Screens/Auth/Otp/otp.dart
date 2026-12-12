@@ -9,6 +9,7 @@ import 'package:okji/Constant/colors.dart';
 import 'package:okji/Constant/constant.dart';
 import 'package:okji/Screens/Auth/Otp/otpBloc.dart';
 import 'package:okji/Screens/BottomNavBar/bottomNavBar.dart';
+import 'package:okji/Services/notification_service.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:pinput/pinput.dart';
 
@@ -112,6 +113,7 @@ class _OtpState extends State<Otp> {
 
           if (state is OtpSubmitSuccessState) {
             isLoading = false;
+            NotificationService.syncTokenWithServer();
             successPopUpMessage(context);
           }
 

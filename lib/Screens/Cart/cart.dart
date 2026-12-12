@@ -983,7 +983,7 @@ class _CartState extends State<Cart> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              "Continue Order",
+                              "Confirm & Pay",
                               style: GoogleFonts.poppins(
                                 fontSize: 15 / Constant.getTextScale(context),
                                 color: Colors.white,

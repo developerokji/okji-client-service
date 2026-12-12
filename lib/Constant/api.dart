@@ -141,11 +141,19 @@ class HomeApi {
     return jsonDecode(response.body);
   }
 
-  Future<dynamic> notificationApi(String fcmToken, String deviceTyp) async {
+  Future<dynamic> notificationApi(
+    String fcmToken,
+    String deviceTyp, [
+    String? deviceId,
+  ]) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String accessToken = prefs.getString('token') ?? '';
 
-    var request = {"fcmToken": fcmToken, "deviceType": deviceTyp};
+    var request = {
+      "fcmToken": fcmToken,
+      "deviceType": deviceTyp,
+      if (deviceId != null && deviceId.isNotEmpty) "deviceId": deviceId,
+    };
 
     var response = await client.post(
       Uri.parse('${AppConstants.appApiLink}/notifications/device-token'),
