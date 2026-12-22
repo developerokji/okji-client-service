@@ -2,12 +2,15 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:okji/Constant/api.dart';
 import 'package:okji/Constant/colors.dart';
 import 'package:okji/Constant/constant.dart';
 import 'package:okji/Model/BookingDetailsModel.dart';
 import 'package:okji/Screens/Booking/BookingDetails/bookingDetailsBoc.dart';
 import 'package:okji/CashfreeService/cashfreeService.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class BookingDetails extends StatefulWidget {
   final int booking;
@@ -217,6 +220,8 @@ class _BookingDetailsState extends State<BookingDetails> {
                               servicesCard(),
                               const SizedBox(height: 22),
                               paymentSummary(),
+                              const SizedBox(height: 18),
+                              billReceiptCard(),
                             ],
                           ),
                         ),
@@ -700,6 +705,190 @@ class _BookingDetailsState extends State<BookingDetails> {
                 ],
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _previewBillReceipt() async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('token') ?? '';
+    final previewUrl =
+        '${AppConstants.appApiLink}/bookings/${widget.booking}/receipt/preview?token=${Uri.encodeComponent(token)}';
+
+    if (!mounted) return;
+    final controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setBackgroundColor(Colors.white)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onNavigationRequest: (request) {
+            if (request.url.contains('/receipt/download')) {
+              _downloadBillReceiptPdf();
+              return NavigationDecision.prevent;
+            }
+            return NavigationDecision.navigate;
+          },
+        ),
+      )
+      ..loadRequest(Uri.parse(previewUrl));
+
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (ctx) => Scaffold(
+          backgroundColor: Colors.white,
+          appBar: AppBar(
+            backgroundColor: Colors.white,
+            surfaceTintColor: Colors.white,
+            elevation: 0,
+            title: Text(
+              'Bill Receipt',
+              style: GoogleFonts.poppins(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: textDark,
+              ),
+            ),
+            actions: [
+              TextButton.icon(
+                onPressed: _downloadBillReceiptPdf,
+                icon: const Icon(Icons.download_rounded, color: primaryRed, size: 18),
+                label: Text(
+                  'Download PDF',
+                  style: GoogleFonts.poppins(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: primaryRed,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+            ],
+          ),
+          body: SafeArea(child: WebViewWidget(controller: controller)),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _downloadBillReceiptPdf() async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('token') ?? '';
+    final downloadUrl = Uri.parse(
+      '${AppConstants.appApiLink}/bookings/${widget.booking}/receipt/download?token=${Uri.encodeComponent(token)}',
+    );
+    try {
+      await launchUrl(downloadUrl, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      await launchUrl(downloadUrl);
+    }
+  }
+
+  Widget billReceiptCard() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: cardBg,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: borderColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: const BoxDecoration(
+                  color: Color(0xffFDF0F0),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.receipt_long_rounded,
+                  color: primaryRed,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "BILL RECEIPT & INVOICE",
+                      style: GoogleFonts.poppins(
+                        fontSize: 11 / Constant.getTextScale(context),
+                        fontWeight: FontWeight.w800,
+                        color: textGrey,
+                        letterSpacing: 0.7,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      "Preview or download your official PDF receipt",
+                      style: GoogleFonts.poppins(
+                        fontSize: 12.5 / Constant.getTextScale(context),
+                        fontWeight: FontWeight.w600,
+                        color: textDark,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _previewBillReceipt,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: textDark,
+                    side: const BorderSide(color: borderColor, width: 1.4),
+                    minimumSize: const Size(double.infinity, 44),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  icon: const Icon(Icons.visibility_outlined, size: 18, color: textDark),
+                  label: Text(
+                    "Preview",
+                    style: GoogleFonts.poppins(
+                      fontSize: 12.5 / Constant.getTextScale(context),
+                      fontWeight: FontWeight.w700,
+                      color: textDark,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: _downloadBillReceiptPdf,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: primaryRed,
+                    elevation: 0,
+                    minimumSize: const Size(double.infinity, 44),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  icon: const Icon(Icons.download_rounded, size: 18, color: Colors.white),
+                  label: Text(
+                    "Download PDF",
+                    style: GoogleFonts.poppins(
+                      fontSize: 12.5 / Constant.getTextScale(context),
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
