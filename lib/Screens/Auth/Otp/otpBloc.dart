@@ -19,6 +19,12 @@ class OtpBloc extends Bloc<OtpEvent, OtpState> {
       if (value['success'] == true) {
         SharedPreferences prefs = await SharedPreferences.getInstance();
         prefs.setString('token', value['data']['token']);
+        if (value['data']['refreshToken'] != null) {
+          prefs.setString(
+            'refreshToken',
+            value['data']['refreshToken'].toString(),
+          );
+        }
         emit(OtpSubmitSuccessState());
       }
 
