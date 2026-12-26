@@ -220,8 +220,10 @@ class _BookingDetailsState extends State<BookingDetails> {
                               servicesCard(),
                               const SizedBox(height: 22),
                               paymentSummary(),
-                              const SizedBox(height: 18),
-                              billReceiptCard(),
+                              if (bookingDetails.canViewReceipt) ...[
+                                const SizedBox(height: 18),
+                                billReceiptCard(),
+                              ],
                             ],
                           ),
                         ),

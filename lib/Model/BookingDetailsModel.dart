@@ -190,6 +190,7 @@ class BookingDetailsModel {
   final String? longitude;
 
   final String createdAt;
+  final bool canViewReceipt;
 
   final List<BookingServiceModel> items;
 
@@ -225,6 +226,7 @@ class BookingDetailsModel {
     this.latitude,
     this.longitude,
     required this.createdAt,
+    this.canViewReceipt = true,
     required this.items,
   });
 
@@ -311,6 +313,8 @@ class BookingDetailsModel {
       longitude: json['longitude']?.toString(),
 
       createdAt: json['createdAt']?.toString() ?? '',
+
+      canViewReceipt: json['canViewReceipt'] != false,
 
       items: json['items'] == null
           ? []
